@@ -226,6 +226,11 @@
   }
 
   function montarProjetos() {
+    if (!PROJETOS.length) {
+      $("#projetos").hidden = true;
+      document.querySelector('.menu a[href="#projetos"]')?.parentElement.remove();
+      return;
+    }
     const lista = $("[data-projetos]");
     const itens = PROJETOS.map(cartao);
     lista.append(...itens);

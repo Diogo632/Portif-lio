@@ -131,48 +131,12 @@ const EXPERIENCIA = [
    -------------------------------------------------------------------------- */
 const PROJETOS = [
   {
-    titulo: "FDS Uninter",
-    descricao: "Site desenvolvido para a disciplina de FDS na Uninter.",
-    tags: ["HTML"],
-    imagem: "",
-    codigo: "https://github.com/Diogo632/fds.uninter",
-    demo: "",
-    ano: "",
-  },
-  {
-    titulo: "Trabalho FDS",
+    titulo: "a.rion",
     descricao: "", // TODO: descreva o projeto
-    tags: [],
-    imagem: "",
-    codigo: "https://github.com/Diogo632/trabalho-fds",
-    demo: "",
-    ano: "",
-  },
-  {
-    titulo: "AVA Movidesk",
-    descricao: "", // TODO: descreva o projeto
-    tags: ["JavaScript"],
-    imagem: "",
-    codigo: "https://github.com/Diogo632/AVA_MOVIDESK",
-    demo: "",
-    ano: "",
-  },
-  {
-    titulo: "Active",
-    descricao: "", // TODO: descreva o projeto
-    tags: ["JavaScript"],
-    imagem: "",
-    codigo: "https://github.com/Diogo632/Active",
-    demo: "",
-    ano: "",
-  },
-  {
-    titulo: "Adegas",
-    descricao: "", // TODO: descreva o projeto
-    tags: [],
-    imagem: "",
-    codigo: "https://github.com/Diogo632/Adegas",
-    demo: "",
+    tags: [], // ex.: ["n8n", "Python"]
+    imagem: "", // ex.: "assets/projetos/arion.png"
+    codigo: "", // link do repositório (se for público)
+    demo: "", // link do projeto publicado
     ano: "",
   },
 ];
