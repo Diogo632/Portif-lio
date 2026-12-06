@@ -24,7 +24,7 @@ const PERFIL = {
   numeros: [
     { valor: "3 anos", rotulo: "na Active Corp, de trainee a analista júnior II" },
     { valor: "5 anos", rotulo: "em logística e transportes antes da tecnologia" },
-    { valor: "N1", rotulo: "atendimento feito por agentes de IA que eu treino e avalio" },
+    { valor: "N1/N2", rotulo: "atuando no N1 e N2, acompanhando performance e treinamento dos agentes de IA no N1" },
   ],
 
   // Seção "Quem sou". Cada item vira um parágrafo.

@@ -310,6 +310,7 @@ button { font: inherit; color: inherit; }
 .numero dd {
   font-size: 0.92rem;
   color: var(--tinta-2);
+  text-wrap: pretty;
 }
 @media (min-width: 760px) {
   .numeros { grid-template-columns: repeat(3, 1fr); }
