@@ -9,36 +9,58 @@
 
 const PERFIL = {
   nome: "Diogo Albuquerque",
-  cargo: "IA & Automação · Dados · Integrações",
-
-  // Frase curta que aparece logo abaixo do seu nome.
-  bio: "Treino e evoluo agentes de IA em produção, automatizo processos com n8n e Python e transformo dados em decisões com SQL e Power BI.",
-
-  // Texto da seção "Sobre mim". Cada item da lista vira um parágrafo.
-  sobre: [
-    "Trabalho com inteligência artificial, automação e integrações na Active Corp. No dia a dia, treino e valido agentes de IA que fazem o atendimento N1 pelo WhatsApp e pelo Bitrix24, analiso os dados desses atendimentos, crio dashboards em Power BI e desenvolvo automações com n8n e Python.",
-    "Antes da tecnologia, construí minha carreira na logística e nos transportes: planejamento de cargas, gestão de agregados, negociação de fretes e emissão de documentos fiscais. Essa vivência me ajuda a entender o negócio por trás de cada integração e de cada requisito.",
-    "Estudo na UNINTER e uso este portfólio para reunir os projetos que desenvolvo ao longo do caminho.",
-  ],
-
+  titulo: "Dados, IA & Automação",
   localizacao: "Guarulhos, SP",
 
-  // Tecnologias que aparecem na janela de código do topo.
-  stack: ["n8n", "Python", "SQL", "Power BI"],
+  // Frase principal do topo. O trecho entre *asteriscos* ganha a cor de destaque.
+  manchete: "Dados e IA com os pés na *operação*.",
 
-  // Competências, organizadas em grupos.
-  habilidades: [
-    { grupo: "IA & Automação", itens: ["Agentes de IA", "Engenharia de prompts", "RAG", "Embeddings", "n8n"] },
-    { grupo: "Dados", itens: ["SQL Server", "Power BI", "Python"] },
-    { grupo: "Integrações", itens: ["APIs REST", "SOAP", "Webhooks", "JSON / XML", "Postman"] },
-    { grupo: "Web", itens: ["HTML", "CSS", "JavaScript", "Git"] },
+  intro:
+    "Sou Diogo Albuquerque. Treino agentes de IA em produção, meço o que eles entregam com SQL e Power BI e automatizo o que é repetitivo com n8n e Python. Antes da tecnologia, trabalhei com logística e transportes, e é de lá que vem meu olhar para processos.",
+
+  // Indicadores da faixa do topo.
+  numeros: [
+    { valor: "3 anos", rotulo: "na Active Corp, de trainee a analista júnior II" },
+    { valor: "5 anos", rotulo: "em logística e transportes antes da tecnologia" },
+    { valor: "N1", rotulo: "atendimento feito por agentes de IA que eu treino e avalio" },
+  ],
+
+  // Seção "Quem sou". Cada item vira um parágrafo.
+  sobre: [
+    "Estou na Active Corp desde 2023, quando entrei como trainee. Hoje trabalho com os agentes de IA que atendem clientes pelo WhatsApp e pelo Bitrix24: avalio as respostas, ajusto prompts e base de conhecimento e acompanho os indicadores em dashboards de Power BI.",
+    "Antes disso, passei por transportadoras e operadores logísticos, planejando cargas, negociando fretes, emitindo CT-e e MDF-e e lidando com gerenciadoras de risco. Conhecer a operação por dentro me ajuda a fazer as perguntas certas antes de automatizar qualquer coisa.",
+    "Estudo na UNINTER e uso este espaço para documentar os projetos que desenvolvo.",
   ],
 
   formacao: [
     {
       curso: "", // ex.: "Análise e Desenvolvimento de Sistemas"
-      instituicao: "UNINTER — Centro Universitário Internacional",
-      periodo: "", // ex.: "2023 — 2026"
+      instituicao: "UNINTER, Centro Universitário Internacional",
+      periodo: "", // ex.: "2023 – 2026"
+    },
+  ],
+
+  // Seção "O que eu faço hoje".
+  frentes: [
+    {
+      titulo: "Agentes de IA",
+      texto: "Treino, valido e evoluo agentes que fazem o atendimento N1, cuidando dos prompts e da base de conhecimento.",
+      ferramentas: ["Engenharia de prompts", "RAG", "Embeddings"],
+    },
+    {
+      titulo: "Dados e BI",
+      texto: "Extraio e analiso os dados dos atendimentos para medir a assertividade da IA e encontrar onde melhorar.",
+      ferramentas: ["SQL Server", "Power BI", "Python"],
+    },
+    {
+      titulo: "Automação",
+      texto: "Construo fluxos que tiram o trabalho manual do caminho e deixam a operação mais rápida.",
+      ferramentas: ["n8n", "Python", "Webhooks"],
+    },
+    {
+      titulo: "Integrações",
+      texto: "Conecto sistemas por APIs REST e SOAP, do mapeamento do processo ao teste do payload.",
+      ferramentas: ["APIs REST", "SOAP", "JSON / XML", "Postman"],
     },
   ],
 
@@ -52,23 +74,24 @@ const PERFIL = {
 
 /* --------------------------------------------------------------------------
    EXPERIÊNCIA (da mais recente para a mais antiga)
-   - area:      agrupa as experiências na linha do tempo
-   - cargos:    um ou mais cargos na mesma empresa (o mais recente primeiro);
-                se o período tiver a palavra "atual", aparece o selo "Atual"
+   - area:      "Tecnologia" ou "Logística e transportes" (define a cor no gráfico)
+   - cargos:    um ou mais cargos na mesma empresa, do mais recente ao mais antigo.
+                O período precisa seguir o formato "mês. ano – mês. ano"
+                (ex.: "out. 2022 – mar. 2023"); use "atual" para o cargo de hoje.
+                É daqui que sai o gráfico da trajetória.
    - resumo:    uma frase sobre o trabalho (opcional)
    - destaques: lista de realizações (opcional)
-   - tags:      tecnologias/competências (opcional)
+   - tags:      ferramentas e competências (opcional)
    -------------------------------------------------------------------------- */
 const EXPERIENCIA = [
   {
     area: "Tecnologia",
     empresa: "Active Corp",
     local: "Guarulhos, SP",
-    periodo: "dez. 2023 — atual",
     cargos: [
-      { titulo: "Analista de Suporte Júnior II", periodo: "jan. 2026 — atual" },
-      { titulo: "Analista de Suporte Júnior", periodo: "jan. 2025 — jan. 2026" },
-      { titulo: "Analista de Suporte Trainee", periodo: "dez. 2023 — jan. 2025" },
+      { titulo: "Analista de Suporte Júnior II", periodo: "jan. 2026 – atual" },
+      { titulo: "Analista de Suporte Júnior", periodo: "jan. 2025 – jan. 2026" },
+      { titulo: "Analista de Suporte Trainee", periodo: "dez. 2023 – jan. 2025" },
     ],
     resumo: "",
     destaques: [
@@ -85,18 +108,16 @@ const EXPERIENCIA = [
     area: "Logística e transportes",
     empresa: "TSA Cargo Transportes",
     local: "Guarulhos, SP",
-    periodo: "mar. 2023 — dez. 2023",
-    cargos: [{ titulo: "Analista de Logística", periodo: "mar. 2023 — dez. 2023" }],
+    cargos: [{ titulo: "Analista de Logística", periodo: "mar. 2023 – dez. 2023" }],
     resumo: "Gestão e contratação de agregados para as filiais de Guarulhos, Campinas e São Vicente, negociação de fretes e controle de custos logísticos.",
   },
   {
     area: "Logística e transportes",
     empresa: "Novorumo Transportes",
     local: "Guarulhos, SP",
-    periodo: "jun. 2021 — mar. 2023",
     cargos: [
-      { titulo: "Analista de Logística", periodo: "out. 2022 — mar. 2023" },
-      { titulo: "Assistente de Logística", periodo: "jun. 2021 — out. 2022" },
+      { titulo: "Analista de Logística", periodo: "out. 2022 – mar. 2023" },
+      { titulo: "Assistente de Logística", periodo: "jun. 2021 – out. 2022" },
     ],
     resumo: "Planejamento de transportes e programação de frota, contratação de agregados, negociação de fretes e emissão de CT-e, MDF-e e CIOT.",
   },
@@ -104,16 +125,14 @@ const EXPERIENCIA = [
     area: "Logística e transportes",
     empresa: "GEFCO",
     local: "Guarulhos, SP",
-    periodo: "set. 2018 — mai. 2019",
-    cargos: [{ titulo: "Auxiliar Administrativo", periodo: "set. 2018 — mai. 2019" }],
+    cargos: [{ titulo: "Auxiliar Administrativo", periodo: "set. 2018 – mai. 2019" }],
     resumo: "Análise de fretes, pedágios e rotas, cadastro na gerenciadora de riscos e abertura de viagens.",
   },
   {
     area: "Logística e transportes",
     empresa: "Grupo Prime Cargo",
     local: "São Paulo, SP",
-    periodo: "mar. 2016 — set. 2017",
-    cargos: [{ titulo: "Auxiliar Administrativo", periodo: "mar. 2016 — set. 2017" }],
+    cargos: [{ titulo: "Auxiliar Administrativo", periodo: "mar. 2016 – set. 2017" }],
     resumo: "Controle de pagamentos de parceiros e agentes e acompanhamento de cargas perecíveis e secas.",
   },
 ];
@@ -121,12 +140,11 @@ const EXPERIENCIA = [
 /* --------------------------------------------------------------------------
    PROJETOS
    - titulo:    nome do projeto
-   - descricao: 1 ou 2 frases sobre o que é e o que você fez
-   - tags:      tecnologias usadas (viram os filtros da seção)
-   - imagem:    caminho de uma captura de tela, ex.: "assets/projetos/adegas.png"
-                (se ficar vazio, o site gera uma capa automática)
-   - codigo:    link do repositório
-   - demo:      link do site publicado (GitHub Pages, Vercel, etc.)
+   - descricao: o que ele faz e qual foi o seu papel
+   - tags:      ferramentas usadas
+   - imagem:    caminho de uma imagem, ex.: "assets/projetos/arion.png" (opcional)
+   - codigo:    link do repositório (só se for público)
+   - demo:      link do projeto publicado (opcional)
    - ano:       opcional
    -------------------------------------------------------------------------- */
 const PROJETOS = [
@@ -134,9 +152,9 @@ const PROJETOS = [
     titulo: "a.rion",
     descricao: "", // TODO: descreva o projeto
     tags: [], // ex.: ["n8n", "Python"]
-    imagem: "", // ex.: "assets/projetos/arion.png"
-    codigo: "", // link do repositório (se for público)
-    demo: "", // link do projeto publicado
+    imagem: "",
+    codigo: "",
+    demo: "",
     ano: "",
   },
 ];

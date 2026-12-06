@@ -1,4 +1,4 @@
-/* Monta a página a partir de PERFIL e PROJETOS (definidos em js/dados.js). */
+/* Monta a página a partir de PERFIL, EXPERIENCIA e PROJETOS (js/dados.js). */
 (function () {
   "use strict";
 
@@ -10,7 +10,7 @@
     for (const [k, v] of Object.entries(attrs || {})) {
       if (v == null || v === false) continue;
       if (k === "class") n.className = v;
-      else if (k === "html") n.innerHTML = v; // só usado com SVG fixo deste arquivo
+      else if (k === "style") n.style.cssText = v;
       else n.setAttribute(k, v);
     }
     for (const f of filhos.flat(Infinity)) {
@@ -20,258 +20,271 @@
     return n;
   }
 
-  const ICONES = {
-    github:
-      '<svg viewBox="0 0 16 16" aria-hidden="true" class="cheio"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>',
-    linkedin:
-      '<svg viewBox="0 0 24 24" aria-hidden="true" class="cheio"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>',
-    email:
-      '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
-    curriculo:
-      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>',
-    externo:
-      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>',
-  };
+  const EXP = typeof EXPERIENCIA !== "undefined" ? EXPERIENCIA : [];
+  const PROJ = typeof PROJETOS !== "undefined" ? PROJETOS : [];
 
-  const ROTULOS = { github: "GitHub", linkedin: "LinkedIn", email: "E-mail", curriculo: "Currículo" };
+  /* ---------------- Datas ---------------- */
+  const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+  const hoje = new Date();
+  const AGORA = hoje.getFullYear() + (hoje.getMonth() + hoje.getDate() / 31) / 12;
 
-  function hrefDe(tipo, valor) {
-    return tipo === "email" ? "mailto:" + valor : valor;
+  // "out. 2022 – mar. 2023" -> { ini: 2022.75, fim: 2023.25, atual: false }  (fim inclui o mês final)
+  function lerPeriodo(txt) {
+    const t = String(txt || "").toLowerCase();
+    const datas = [...t.matchAll(/(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)[a-zç]*\.?\s*(?:de\s+)?(\d{4})/g)]
+      .map((m) => Number(m[2]) + MESES.indexOf(m[1]) / 12);
+    if (!datas.length) return null;
+    const atual = /atual|hoje|presente/.test(t);
+    const fim = atual ? AGORA : (datas[1] ?? datas[0]) + 1 / 12;
+    return { ini: datas[0], fim: Math.max(fim, datas[0] + 1 / 12), atual };
   }
 
-  function externo(tipo) {
-    return tipo === "email" ? {} : { target: "_blank", rel: "noopener" };
+  function mesAno(v) {
+    const ano = Math.floor(v + 1e-6);
+    const mes = Math.min(11, Math.round((v - ano) * 12));
+    return `${MESES[mes]}. ${ano}`;
   }
 
-  const links = Object.entries(PERFIL.links || {}).filter(([, v]) => v);
+  // Período total de uma experiência, a partir dos cargos.
+  function periodoEmpresa(x) {
+    const ps = (x.cargos || []).map((c) => lerPeriodo(c.periodo)).filter(Boolean);
+    if (!ps.length) return null;
+    return {
+      ini: Math.min(...ps.map((p) => p.ini)),
+      fim: Math.max(...ps.map((p) => p.fim)),
+      atual: ps.some((p) => p.atual),
+    };
+  }
 
-  /* ---------------- Perfil ---------------- */
-  function montarPerfil() {
-    const iniciais = PERFIL.nome.trim().split(/\s+/).map((p) => p[0]).slice(0, 2).join("").toUpperCase();
-    $("[data-iniciais]").textContent = iniciais;
+  // Área -> série de cor (a primeira área da lista, a mais recente, ganha o destaque).
+  const AREAS = [...new Set(EXP.map((x) => x.area || ""))];
+  const serie = (area) => "serie-" + Math.min(AREAS.indexOf(area || ""), 2);
+
+  /* ---------------- Capa ---------------- */
+  function montarCapa() {
     $("[data-nome]").textContent = PERFIL.nome;
     $("[data-nome-rodape]").textContent = PERFIL.nome;
-    $("[data-cargo]").textContent = PERFIL.cargo;
-    $("[data-bio]").textContent = PERFIL.bio;
-    $("[data-ano]").textContent = new Date().getFullYear();
-    document.title = `${PERFIL.nome} · Portfólio`;
+    $("[data-titulo]").textContent = PERFIL.titulo || "";
+    $("[data-local-topo]").textContent = PERFIL.localizacao || "";
+    $("[data-ano]").textContent = hoje.getFullYear();
+    document.title = `${PERFIL.nome} · ${PERFIL.titulo || "Portfólio"}`;
 
-    // Ícones de redes no topo
-    const sociais = $("[data-sociais]");
-    for (const [tipo, valor] of links) {
-      sociais.append(
-        el("li", {},
-          el("a", { href: hrefDe(tipo, valor), "aria-label": ROTULOS[tipo] || tipo, title: ROTULOS[tipo] || tipo, html: ICONES[tipo] || ICONES.externo, ...externo(tipo) })
-        )
-      );
+    // *trecho* vira destaque
+    const manchete = $("[data-manchete]");
+    String(PERFIL.manchete || PERFIL.nome).split(/(\*[^*]+\*)/).forEach((parte) => {
+      if (/^\*[^*]+\*$/.test(parte)) manchete.append(el("em", {}, parte.slice(1, -1)));
+      else if (parte) manchete.append(parte);
+    });
+
+    $("[data-intro]").textContent = PERFIL.intro || "";
+
+    const li = PERFIL.links && PERFIL.links.linkedin;
+    if (li) {
+      const a = $("[data-linkedin-topo]");
+      a.href = li;
+      a.hidden = false;
     }
 
-    // Sobre
+    const numeros = $("[data-numeros]");
+    for (const n of PERFIL.numeros || []) {
+      numeros.append(el("div", { class: "numero" }, el("dt", {}, n.valor), el("dd", {}, n.rotulo)));
+    }
+    if (!numeros.children.length) numeros.remove();
+  }
+
+  /* ---------------- Sobre ---------------- */
+  function montarSobre() {
     const sobre = $("[data-sobre]");
     for (const p of PERFIL.sobre || []) sobre.append(el("p", {}, p));
 
-    // Competências: aceita grupos ({ grupo, itens }) ou uma lista simples.
-    const hab = $("[data-habilidades]");
-    const habs = PERFIL.habilidades || [];
-    const grupos = habs.length && typeof habs[0] === "string" ? [{ grupo: "", itens: habs }] : habs;
-    for (const g of grupos) {
-      hab.append(el("div", { class: "hab-grupo" },
-        g.grupo ? el("p", { class: "hab-titulo" }, g.grupo) : null,
-        el("ul", { class: "chips" }, g.itens.map((h) => el("li", { class: "chip" }, h)))));
+    const linhas = [];
+    if (PERFIL.localizacao) linhas.push(["Base", PERFIL.localizacao]);
+    const atual = EXP.find((x) => (x.cargos || []).some((c) => /atual/i.test(c.periodo || "")));
+    if (atual) {
+      const cargo = atual.cargos.find((c) => /atual/i.test(c.periodo || ""));
+      linhas.push(["Atualmente", `${cargo.titulo}, ${atual.empresa}`]);
+    }
+    if (PERFIL.titulo) linhas.push(["Foco", PERFIL.titulo]);
+    for (const f of PERFIL.formacao || []) {
+      const txt = [f.curso, f.instituicao, f.periodo].filter(Boolean).join(", ");
+      if (txt) linhas.push(["Formação", txt]);
     }
 
-    const formacao = (PERFIL.formacao || []).filter((f) => f.curso || f.instituicao);
-    if (formacao.length) {
-      $("[data-formacao]").append(...formacao.map((f) =>
-        el("li", {},
-          f.curso ? el("strong", {}, f.curso) : null,
-          f.instituicao ? el("span", {}, f.instituicao) : null,
-          f.periodo ? el("span", { class: "formacao-periodo" }, f.periodo) : null)));
-      $("[data-formacao-bloco]").hidden = false;
+    const ficha = $("[data-ficha]");
+    for (const [k, v] of linhas) ficha.append(el("div", { class: "ficha-linha" }, el("dt", {}, k), el("dd", {}, v)));
+  }
+
+  /* ---------------- Atuação ---------------- */
+  function montarFrentes() {
+    const alvo = $("[data-frentes]");
+    const frentes = PERFIL.frentes || [];
+    if (!frentes.length) return esconderSecao("atuacao");
+    for (const f of frentes) {
+      alvo.append(el("li", { class: "frente" },
+        el("h3", {}, f.titulo),
+        f.texto ? el("p", {}, f.texto) : null,
+        f.ferramentas && f.ferramentas.length ? el("p", { class: "ferramentas" }, f.ferramentas.join(" · ")) : null));
+    }
+  }
+
+  /* ---------------- Gráfico da trajetória ---------------- */
+  function montarGrafico() {
+    const linhas = EXP.map((x) => {
+      const segs = (x.cargos || [])
+        .map((c) => ({ ...lerPeriodo(c.periodo), cargo: c }))
+        .filter((s) => s.ini != null)
+        .sort((a, b) => a.ini - b.ini);
+      // cargos seguidos não se sobrepõem
+      for (let i = 1; i < segs.length; i++) if (segs[i].ini < segs[i - 1].fim) segs[i - 1].fim = segs[i].ini;
+      return { x, segs };
+    }).filter((l) => l.segs.length).reverse(); // mais antiga em cima
+
+    const figura = $("[data-grafico]");
+    if (!linhas.length) { figura.remove(); return; }
+
+    const inicio = Math.floor(Math.min(...linhas.map((l) => l.segs[0].ini)));
+    const fim = Math.ceil(Math.max(...linhas.map((l) => l.segs[l.segs.length - 1].fim)) + 0.01);
+    const pos = (v) => ((v - inicio) / (fim - inicio)) * 100;
+
+    const area = $("[data-grafico-area]");
+    const plano = el("div", { class: "g-plano" });
+
+    // grade de anos e eixo
+    const eixo = el("div", { class: "g-eixo" });
+    for (let ano = inicio; ano <= fim; ano++) {
+      const x = pos(ano);
+      plano.append(el("span", { class: "g-grade", style: `left:${x}%` }));
+      const borda = ano === inicio ? " g-ano-ini" : ano === fim ? " g-ano-fim" : "";
+      eixo.append(el("span", { class: "g-ano" + borda + ((ano - inicio) % 2 ? " g-ano-impar" : ""), style: `left:${x}%` }, String(ano)));
     }
 
-    if (PERFIL.localizacao) {
-      const local = $("[data-local]");
-      local.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
-      local.append(PERFIL.localizacao);
-      local.hidden = false;
+    // marcos: virada de área e hoje
+    if (AREAS.length > 1) {
+      const recentes = EXP.filter((x) => (x.area || "") === AREAS[0]).map(periodoEmpresa).filter(Boolean);
+      if (recentes.length) {
+        const virada = Math.min(...recentes.map((p) => p.ini));
+        plano.append(el("span", { class: "g-marco g-marco-virada", style: `left:${pos(virada)}%` },
+          el("span", { class: "g-marco-rotulo" }, `virada para ${AREAS[0].toLowerCase()} · ${mesAno(virada)}`)));
+      }
+    }
+    if (AGORA <= fim) {
+      plano.append(el("span", { class: "g-marco g-marco-hoje", style: `left:${pos(AGORA)}%` },
+        el("span", { class: "g-marco-rotulo" }, "hoje")));
     }
 
-    // Botões de contato
-    const contatos = $("[data-contatos]");
-    links.forEach(([tipo, valor], i) => {
-      contatos.append(
-        el("a", { class: "btn " + (i === 0 ? "btn-primario" : "btn-secundario"), href: hrefDe(tipo, valor), ...externo(tipo), html: ICONES[tipo] || "" },
-          ROTULOS[tipo] || tipo)
-      );
+    const corpo = el("div", { class: "g-linhas" });
+    linhas.forEach(({ x, segs }, i) => {
+      const a = pos(segs[0].ini);
+      const b = pos(segs[segs.length - 1].fim);
+      const rotulo = a > 55
+        ? el("span", { class: "g-rotulo", style: `right:${100 - b}%; text-align:right` }, x.empresa)
+        : el("span", { class: "g-rotulo", style: `left:${a}%` }, x.empresa);
+      corpo.append(el("div", { class: "g-linha", style: `--i:${i}` },
+        rotulo,
+        segs.map((s) => el("span", {
+          class: "g-barra " + serie(x.area),
+          style: `left:${pos(s.ini)}%; width:${pos(s.fim) - pos(s.ini)}%`,
+          title: `${s.cargo.titulo} · ${s.cargo.periodo}`,
+        }))));
     });
 
-    if (PERFIL.links && PERFIL.links.github) {
-      $("[data-github-todos]").href = PERFIL.links.github + "?tab=repositories";
-      $("[data-mais]").hidden = false;
-    }
+    plano.append(corpo, eixo);
+    area.append(plano);
 
-    montarCodigo();
+    // legenda
+    $("[data-legenda]").append(...AREAS.filter(Boolean).map((nome) =>
+      el("span", { class: "legenda-item" }, el("i", { class: serie(nome) }), nome)));
+
+    // anima as barras quando o gráfico aparece
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver((ents) => {
+        if (ents.some((e) => e.isIntersecting)) { figura.classList.add("visivel"); obs.disconnect(); }
+      }, { threshold: 0.25 });
+      obs.observe(figura);
+    } else figura.classList.add("visivel");
   }
 
-  // Bloco de código decorativo do topo, gerado a partir dos seus dados.
-  function montarCodigo() {
-    const s = (t) => el("span", { class: "c-str" }, `"${t}"`);
-    const k = (t) => el("span", { class: "c-chave" }, t);
-    const p = (t) => el("span", { class: "c-pont" }, t);
-    const todas = (PERFIL.habilidades || []).flatMap((h) => (typeof h === "string" ? [h] : h.itens));
-    const stack = PERFIL.stack && PERFIL.stack.length ? PERFIL.stack : todas.slice(0, 3);
-    const foco = PERFIL.cargo.split("·")[0].trim();
-    const linhas = [
-      [el("span", { class: "c-kw" }, "const "), el("span", { class: "c-var" }, "dev"), p(" = {")],
-      ["  ", k("nome"), p(": "), s(PERFIL.nome), p(",")],
-      ["  ", k("foco"), p(": "), s(foco), p(",")],
-      PERFIL.localizacao ? ["  ", k("local"), p(": "), s(PERFIL.localizacao), p(",")] : null,
-      ["  ", k("stack"), p(": ["), stack.flatMap((t, i) => (i ? [p(", "), s(t)] : [s(t)])), p("],")],
-      ["  ", k("projetos"), p(": "), el("span", { class: "c-num" }, String(PROJETOS.length)), p(",")],
-      ["  ", k("aprendendo"), p(": "), el("span", { class: "c-kw" }, "true")],
-      [p("};"), el("span", { class: "cursor" })],
-    ].filter(Boolean);
-    const code = $("[data-codigo]");
-    linhas.forEach((l, i) => code.append(el("span", { class: "linha" }, el("span", { class: "n" }, String(i + 1)), l), "\n"));
-  }
-
-  /* ---------------- Experiência ---------------- */
+  /* ---------------- Registros de experiência ---------------- */
   function montarExperiencia() {
     const alvo = $("[data-experiencia]");
-    const lista = typeof EXPERIENCIA !== "undefined" ? EXPERIENCIA : [];
-    if (!lista.length) {
-      $("#experiencia").hidden = true;
-      document.querySelector('.menu a[href="#experiencia"]')?.parentElement.remove();
-      return;
+    if (!EXP.length) return esconderSecao("trajetoria");
+
+    for (const x of EXP) {
+      const p = periodoEmpresa(x);
+      const periodo = p ? `${mesAno(p.ini)} – ${p.atual ? "hoje" : mesAno(p.fim - 1 / 12)}` : x.periodo || "";
+      const cargos = x.cargos || [];
+
+      alvo.append(el("li", { class: "registro" + (p && p.atual ? " registro-atual" : "") },
+        el("div", { class: "reg-lado" },
+          el("p", { class: "reg-periodo" }, periodo),
+          x.area ? el("p", { class: "reg-area" }, el("i", { class: serie(x.area) }), x.area) : null),
+        el("div", { class: "reg-principal" },
+          el("h3", {}, x.empresa),
+          x.local ? el("p", { class: "reg-local" }, x.local) : null,
+          cargos.length ? el("ul", { class: "reg-cargos" }, cargos.map((c) =>
+            el("li", {}, el("span", { class: "reg-cargo" }, c.titulo), el("span", { class: "reg-cargo-periodo" }, c.periodo)))) : null),
+        el("div", { class: "reg-texto" },
+          x.resumo ? el("p", {}, x.resumo) : null,
+          x.destaques && x.destaques.length ? el("ul", { class: "reg-destaques" }, x.destaques.map((d) => el("li", {}, d))) : null,
+          x.tags && x.tags.length ? el("p", { class: "ferramentas" }, x.tags.join(" · ")) : null)));
     }
-
-    // Agrupa itens seguidos da mesma área, mantendo a ordem do arquivo.
-    const areas = [];
-    for (const item of lista) {
-      const ultima = areas[areas.length - 1];
-      if (ultima && ultima.nome === (item.area || "")) ultima.itens.push(item);
-      else areas.push({ nome: item.area || "", itens: [item] });
-    }
-
-    for (const area of areas) {
-      alvo.append(el("div", { class: "exp-area" },
-        area.nome ? el("h3", { class: "exp-area-titulo" }, area.nome) : null,
-        el("ol", { class: "exp-lista" }, area.itens.map(itemExperiencia))));
-    }
-  }
-
-  function itemExperiencia(x) {
-    const cargos = x.cargos || [];
-    const atual = cargos.some((c) => /atual/i.test(c.periodo || ""));
-    const detalhado = Boolean(x.destaques && x.destaques.length);
-    const meta = [x.local, x.periodo].filter(Boolean).join(" · ");
-
-    return el("li", { class: "exp-item" + (atual ? " exp-atual" : "") + (detalhado ? " exp-detalhado" : "") },
-      el("div", { class: "exp-cabeca" },
-        el("h4", { class: "exp-empresa" }, x.empresa),
-        meta ? el("p", { class: "exp-meta" }, meta) : null),
-      cargos.length
-        ? el("ul", { class: "exp-cargos" }, cargos.map((c) =>
-            el("li", {},
-              el("span", { class: "exp-cargo" }, c.titulo),
-              /atual/i.test(c.periodo || "") ? el("span", { class: "selo" }, "Atual") : null,
-              c.periodo ? el("span", { class: "exp-periodo" }, c.periodo) : null)))
-        : null,
-      x.resumo ? el("p", { class: "exp-resumo" }, x.resumo) : null,
-      x.destaques && x.destaques.length ? el("ul", { class: "exp-destaques" }, x.destaques.map((d) => el("li", {}, d))) : null,
-      x.tags && x.tags.length ? el("ul", { class: "tags", "aria-label": "Competências" }, x.tags.map((t) => el("li", {}, t))) : null);
   }
 
   /* ---------------- Projetos ---------------- */
-
-  // Gera um tom de cor estável a partir do título (para a capa automática).
-  function matiz(texto) {
-    let h = 0;
-    for (const c of texto) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-    return h % 360;
-  }
-
-  function capa(proj) {
-    if (proj.imagem) {
-      return el("div", { class: "capa" },
-        el("img", { src: proj.imagem, alt: `Captura de tela de ${proj.titulo}`, loading: "lazy" }));
-    }
-    const h = matiz(proj.titulo);
-    const sigla = proj.titulo.replace(/[^\p{L}\p{N} ]/gu, " ").trim().split(/\s+/).map((p) => p[0]).slice(0, 2).join("").toUpperCase();
-    return el("div", { class: "capa capa-auto", style: `--h:${h}`, "aria-hidden": "true" },
-      el("span", { class: "capa-sigla" }, sigla),
-      el("span", { class: "capa-arquivo" }, slug(proj.titulo) + "/"));
-  }
-
-  function slug(t) {
-    return t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  }
-
-  function cartao(proj) {
-    const acoes = [];
-    if (proj.demo) acoes.push(el("a", { class: "btn btn-mini btn-primario", href: proj.demo, target: "_blank", rel: "noopener", html: ICONES.externo }, "Ver site"));
-    if (proj.codigo) acoes.push(el("a", { class: "btn btn-mini btn-secundario", href: proj.codigo, target: "_blank", rel: "noopener", html: ICONES.github }, "Código"));
-
-    return el("li", { class: "projeto", "data-tags": (proj.tags || []).join("|") },
-      el("article", {},
-        capa(proj),
-        el("div", { class: "projeto-corpo" },
-          el("div", { class: "projeto-topo" },
-            el("h3", {}, proj.titulo),
-            proj.ano ? el("span", { class: "projeto-ano" }, proj.ano) : null),
-          proj.descricao ? el("p", { class: "projeto-desc" }, proj.descricao) : null,
-          proj.tags && proj.tags.length ? el("ul", { class: "tags", "aria-label": "Tecnologias" }, proj.tags.map((t) => el("li", {}, t))) : null,
-          acoes.length ? el("div", { class: "projeto-acoes" }, acoes) : null)));
-  }
-
   function montarProjetos() {
-    if (!PROJETOS.length) {
-      $("#projetos").hidden = true;
-      document.querySelector('.menu a[href="#projetos"]')?.parentElement.remove();
-      return;
+    const alvo = $("[data-projetos]");
+    if (!PROJ.length) return esconderSecao("projetos");
+
+    for (const p of PROJ) {
+      const links = [];
+      if (p.demo) links.push(el("a", { href: p.demo, target: "_blank", rel: "noopener" }, "Ver projeto ↗"));
+      if (p.codigo) links.push(el("a", { href: p.codigo, target: "_blank", rel: "noopener" }, "Código ↗"));
+
+      alvo.append(el("li", { class: "projeto" },
+        el("div", { class: "proj-cab" },
+          el("h3", {}, p.titulo),
+          p.ano ? el("p", { class: "proj-ano" }, p.ano) : null),
+        el("div", { class: "proj-corpo" },
+          p.descricao ? el("p", { class: "proj-desc" }, p.descricao) : null,
+          p.tags && p.tags.length ? el("p", { class: "ferramentas" }, p.tags.join(" · ")) : null,
+          links.length ? el("p", { class: "proj-links" }, links) : null),
+        p.imagem ? el("figure", { class: "proj-imagem" }, el("img", { src: p.imagem, alt: `Imagem do projeto ${p.titulo}`, loading: "lazy" })) : null));
     }
-    const lista = $("[data-projetos]");
-    const itens = PROJETOS.map(cartao);
-    lista.append(...itens);
+  }
 
-    $("[data-contagem]").textContent = `${PROJETOS.length} ${PROJETOS.length === 1 ? "projeto" : "projetos"}`;
+  /* ---------------- Contato ---------------- */
+  function montarContato() {
+    const ROTULOS = { linkedin: "LinkedIn", github: "GitHub", email: "E-mail", curriculo: "Currículo" };
+    const alvo = $("[data-contatos]");
+    for (const [tipo, valor] of Object.entries(PERFIL.links || {})) {
+      if (!valor) continue;
+      const href = tipo === "email" ? "mailto:" + valor : valor;
+      const texto = tipo === "email" ? valor
+        : tipo === "curriculo" ? "Baixar em PDF"
+        : valor.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+      const externo = tipo === "email" ? {} : { target: "_blank", rel: "noopener" };
+      alvo.append(el("li", {},
+        el("a", { class: "canal", href, ...externo },
+          el("span", { class: "canal-tipo" }, ROTULOS[tipo] || tipo),
+          el("span", { class: "canal-valor" }, texto),
+          el("span", { class: "canal-seta", "aria-hidden": "true" }, tipo === "email" ? "→" : "↗"))));
+    }
+  }
 
-    // Filtros: uma opção por tecnologia usada em algum projeto.
-    const contagem = new Map();
-    for (const p of PROJETOS) for (const t of p.tags || []) contagem.set(t, (contagem.get(t) || 0) + 1);
-    const tags = [...contagem.keys()].sort((a, b) => contagem.get(b) - contagem.get(a) || a.localeCompare(b));
-    if (tags.length < 2) return; // não vale a pena filtrar
-
-    const filtros = $("[data-filtros]");
-    const botoes = ["Todos", ...tags].map((t, i) =>
-      el("button", { type: "button", class: "filtro", "data-tag": i === 0 ? "" : t, "aria-pressed": i === 0 ? "true" : "false" },
-        t, el("span", { class: "filtro-n" }, String(i === 0 ? PROJETOS.length : contagem.get(t)))));
-    filtros.append(...botoes);
-
-    filtros.addEventListener("click", (e) => {
-      const b = e.target.closest(".filtro");
-      if (!b) return;
-      const tag = b.dataset.tag;
-      botoes.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-      let visiveis = 0;
-      for (const li of itens) {
-        const mostra = !tag || li.dataset.tags.split("|").includes(tag);
-        li.hidden = !mostra;
-        if (mostra) visiveis++;
-      }
-      $("[data-vazio]").hidden = visiveis > 0;
-    });
+  function esconderSecao(id) {
+    $("#" + id).hidden = true;
+    const link = document.querySelector(`.menu a[href="#${id}"]`);
+    if (link) link.parentElement.remove();
   }
 
   /* ---------------- Interface ---------------- */
   function montarTema() {
     const raiz = document.documentElement;
     $("[data-tema-btn]").addEventListener("click", () => {
-      const escuroAgora = raiz.dataset.theme
+      const escuro = raiz.dataset.theme
         ? raiz.dataset.theme === "dark"
         : matchMedia("(prefers-color-scheme: dark)").matches;
-      const novo = escuroAgora ? "light" : "dark";
+      const novo = escuro ? "light" : "dark";
       raiz.dataset.theme = novo;
       try { localStorage.setItem("tema", novo === "light" ? "claro" : "escuro"); } catch (e) {}
     });
@@ -280,46 +293,33 @@
   function montarMenu() {
     const btn = $("[data-menu-btn]");
     const menu = $("#menu");
-    const fechar = () => { menu.classList.remove("aberto"); btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-label", "Abrir menu"); };
-    btn.addEventListener("click", () => {
-      const abrir = !menu.classList.contains("aberto");
-      menu.classList.toggle("aberto", abrir);
-      btn.setAttribute("aria-expanded", String(abrir));
-      btn.setAttribute("aria-label", abrir ? "Fechar menu" : "Abrir menu");
-    });
-    menu.addEventListener("click", (e) => { if (e.target.closest("a")) fechar(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") fechar(); });
-  }
+    const definir = (aberto) => {
+      menu.classList.toggle("aberto", aberto);
+      btn.setAttribute("aria-expanded", String(aberto));
+      btn.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
+    };
+    btn.addEventListener("click", () => definir(!menu.classList.contains("aberto")));
+    menu.addEventListener("click", (e) => { if (e.target.closest("a")) definir(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") definir(false); });
 
-  // Destaca no menu a seção visível e anima a entrada das seções.
-  function montarRolagem() {
-    const linksMenu = [...document.querySelectorAll(".menu a")];
-    const secoes = linksMenu.map((a) => $(a.getAttribute("href"))).filter(Boolean);
-
-    if (!("IntersectionObserver" in window)) {
-      document.querySelectorAll(".revelar").forEach((s) => s.classList.add("visivel"));
-      return;
-    }
-
-    const ativo = new IntersectionObserver((ents) => {
+    // destaca no menu a seção visível
+    if (!("IntersectionObserver" in window)) return;
+    const links = [...menu.querySelectorAll("a")];
+    const obs = new IntersectionObserver((ents) => {
       for (const e of ents) {
-        if (!e.isIntersecting) continue;
-        linksMenu.forEach((a) => a.classList.toggle("ativo", a.getAttribute("href") === "#" + e.target.id));
+        if (e.isIntersecting) links.forEach((a) => a.classList.toggle("ativo", a.getAttribute("href") === "#" + e.target.id));
       }
     }, { rootMargin: "-45% 0px -50% 0px" });
-    secoes.forEach((s) => ativo.observe(s));
-
-    const revela = new IntersectionObserver((ents) => {
-      for (const e of ents) if (e.isIntersecting) { e.target.classList.add("visivel"); revela.unobserve(e.target); }
-    }, { threshold: 0.08 });
-    document.querySelectorAll(".revelar").forEach((s) => revela.observe(s));
+    links.forEach((a) => { const s = $(a.getAttribute("href")); if (s) obs.observe(s); });
   }
 
-  montarPerfil();
+  montarCapa();
+  montarSobre();
+  montarFrentes();
+  montarGrafico();
   montarExperiencia();
   montarProjetos();
+  montarContato();
   montarTema();
   montarMenu();
-  montarRolagem();
-  document.documentElement.classList.add("js");
 })();

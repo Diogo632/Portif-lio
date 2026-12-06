@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Diogo Albuquerque · Portfólio</title>
-  <meta name="description" content="Portfólio de Diogo Albuquerque — IA & Automação, dados e integrações: agentes de IA, n8n, Python, SQL, Power BI e APIs.">
+  <title>Diogo Albuquerque · Dados, IA & Automação</title>
+  <meta name="description" content="Diogo Albuquerque: agentes de IA, análise de dados, Power BI, SQL e automação com n8n e Python, com bagagem em logística e transportes.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Diogo Albuquerque · Portfólio">
-  <meta property="og:description" content="IA & Automação, dados e integrações.">
-  <meta name="theme-color" content="#0c0d12" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+  <meta property="og:title" content="Diogo Albuquerque · Dados, IA & Automação">
+  <meta property="og:description" content="Dados e IA com os pés na operação.">
+  <meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131415" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
   <link rel="stylesheet" href="css/style.css">
 
   <script>
@@ -32,11 +32,15 @@
 
   <header class="topo">
     <nav class="nav container" aria-label="Principal">
-      <a href="#inicio" class="logo" aria-label="Início"><span data-iniciais>D</span><span class="logo-ponto">.</span></a>
+      <a href="#inicio" class="marca">
+        <span class="marca-nome" data-nome>Diogo Albuquerque</span>
+        <span class="marca-titulo" data-titulo></span>
+      </a>
 
       <ul id="menu" class="menu">
         <li><a href="#sobre">Sobre</a></li>
-        <li><a href="#experiencia">Experiência</a></li>
+        <li><a href="#atuacao">Atuação</a></li>
+        <li><a href="#trajetoria">Trajetória</a></li>
         <li><a href="#projetos">Projetos</a></li>
         <li><a href="#contato">Contato</a></li>
       </ul>
@@ -55,90 +59,87 @@
 
   <main id="conteudo">
     <!-- INÍCIO -->
-    <section id="inicio" class="hero container">
-      <div class="hero-texto">
-        <p class="rotulo">Olá, eu sou</p>
-        <h1 class="hero-nome" data-nome>Diogo Albuquerque</h1>
-        <p class="hero-cargo" data-cargo></p>
-        <p class="hero-bio" data-bio></p>
-        <div class="acoes">
-          <a class="btn btn-primario" href="#projetos">Ver projetos</a>
-          <a class="btn btn-secundario" href="#contato">Entrar em contato</a>
-        </div>
-        <ul class="sociais" data-sociais aria-label="Redes"></ul>
+    <section id="inicio" class="capa container">
+      <div class="capa-linha">
+        <span>Portfólio</span>
+        <span data-local-topo></span>
       </div>
 
-      <div class="hero-codigo" aria-hidden="true">
-        <div class="janela-barra"><span></span><span></span><span></span><em>sobre-mim.js</em></div>
-        <pre><code data-codigo></code></pre>
+      <h1 class="manchete" data-manchete></h1>
+
+      <div class="capa-grade">
+        <p class="intro" data-intro></p>
+        <div class="acoes">
+          <a class="btn btn-cheio" href="#trajetoria">Ver trajetória</a>
+          <a class="btn btn-linha" data-linkedin-topo target="_blank" rel="noopener" hidden>LinkedIn <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
+
+      <dl class="numeros" data-numeros></dl>
     </section>
 
     <!-- SOBRE -->
-    <section id="sobre" class="secao container revelar">
-      <header class="secao-topo">
-        <span class="secao-num">01</span>
-        <h2>Sobre mim</h2>
+    <section id="sobre" class="secao container">
+      <header class="sec-cab">
+        <p class="sec-rotulo">Sobre</p>
+        <h2>Quem sou</h2>
       </header>
-      <div class="sobre-grid">
+      <div class="sobre-grade">
         <div class="sobre-texto" data-sobre></div>
-        <aside class="sobre-lado">
-          <h3>Competências</h3>
-          <div class="hab-grupos" data-habilidades></div>
-          <div class="lado-bloco" data-formacao-bloco hidden>
-            <h3>Formação</h3>
-            <ul class="formacao" data-formacao></ul>
-          </div>
-          <p class="local" data-local hidden></p>
-        </aside>
+        <dl class="ficha" data-ficha></dl>
       </div>
     </section>
 
-    <!-- EXPERIÊNCIA -->
-    <section id="experiencia" class="secao container revelar">
-      <header class="secao-topo">
-        <span class="secao-num">02</span>
-        <h2>Experiência</h2>
+    <!-- ATUAÇÃO -->
+    <section id="atuacao" class="secao container">
+      <header class="sec-cab">
+        <p class="sec-rotulo">Atuação</p>
+        <h2>O que eu faço hoje</h2>
       </header>
-      <div class="experiencia" data-experiencia></div>
+      <ol class="frentes" data-frentes></ol>
+    </section>
+
+    <!-- TRAJETÓRIA -->
+    <section id="trajetoria" class="secao container">
+      <header class="sec-cab">
+        <p class="sec-rotulo">Trajetória</p>
+        <h2>Da logística aos dados</h2>
+      </header>
+
+      <figure class="grafico" data-grafico>
+        <div class="grafico-legenda" data-legenda></div>
+        <div class="grafico-area" data-grafico-area aria-hidden="true"></div>
+        <figcaption class="grafico-nota">
+          <span class="fig">Fig. 1</span> Empresas e cargos ao longo do tempo. Cada segmento da barra é um cargo.
+        </figcaption>
+      </figure>
+
+      <ol class="registros" data-experiencia></ol>
     </section>
 
     <!-- PROJETOS -->
-    <section id="projetos" class="secao container revelar">
-      <header class="secao-topo">
-        <span class="secao-num">03</span>
-        <h2>Projetos</h2>
-        <span class="secao-contagem" data-contagem></span>
+    <section id="projetos" class="secao container">
+      <header class="sec-cab">
+        <p class="sec-rotulo">Projetos</p>
+        <h2>O que estou construindo</h2>
       </header>
-
-      <div class="filtros" role="group" aria-label="Filtrar projetos por tecnologia" data-filtros></div>
-      <ul class="projetos" data-projetos></ul>
-      <p class="vazio" data-vazio hidden>Nenhum projeto com essa tecnologia ainda.</p>
-
-      <noscript><p class="vazio">Ative o JavaScript para ver os projetos.</p></noscript>
-
-      <div class="mais" data-mais hidden>
-        <a class="link-seta" data-github-todos target="_blank" rel="noopener">Ver todos os repositórios no GitHub <span aria-hidden="true">→</span></a>
-      </div>
+      <ol class="projetos" data-projetos></ol>
+      <noscript><p>Ative o JavaScript para ver os projetos.</p></noscript>
     </section>
 
     <!-- CONTATO -->
-    <section id="contato" class="secao container revelar">
-      <header class="secao-topo">
-        <span class="secao-num">04</span>
-        <h2>Contato</h2>
+    <section id="contato" class="secao container">
+      <header class="sec-cab">
+        <p class="sec-rotulo">Contato</p>
+        <h2>Vamos conversar sobre dados e IA?</h2>
       </header>
-      <div class="contato-caixa">
-        <p class="contato-titulo">Vamos conversar?</p>
-        <p class="contato-texto">Quer conversar sobre IA, automação, dados ou integrações? Fale comigo por um dos canais abaixo.</p>
-        <div class="acoes" data-contatos></div>
-      </div>
+      <ul class="canais" data-contatos></ul>
     </section>
   </main>
 
   <footer class="rodape container">
-    <p>© <span data-ano></span> <span data-nome-rodape>Diogo Albuquerque</span></p>
-    <a href="#inicio" class="link-seta">Voltar ao topo <span aria-hidden="true">↑</span></a>
+    <span>© <span data-ano></span> <span data-nome-rodape>Diogo Albuquerque</span></span>
+    <a href="#inicio">Voltar ao topo ↑</a>
   </footer>
 
   <script src="js/dados.js"></script>
