@@ -22,7 +22,7 @@ const PERFIL = {
 
   // Indicadores da faixa do topo.
   numeros: [
-    { valor: "3 anos", rotulo: "na Active Corp, de trainee a analista júnior II" },
+    { valor: "3 anos", rotulo: "atuando com tecnologia" },
     { valor: "5 anos", rotulo: "em logística e transportes antes da tecnologia" },
     { valor: "N1/N2", rotulo: "atuando no N1 e N2, acompanhando performance e treinamento dos agentes de IA no N1" },
   ],
