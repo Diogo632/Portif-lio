@@ -69,12 +69,17 @@
     $("[data-ano]").textContent = hoje.getFullYear();
     document.title = `${PERFIL.nome} · ${PERFIL.titulo || "Portfólio"}`;
 
-    // *trecho* vira destaque
+    // Uma frase ou uma lista de frases; *trecho* vira destaque
     const manchete = $("[data-manchete]");
-    String(PERFIL.manchete || PERFIL.nome).split(/(\*[^*]+\*)/).forEach((parte) => {
-      if (/^\*[^*]+\*$/.test(parte)) manchete.append(el("em", {}, parte.slice(1, -1)));
-      else if (parte) manchete.append(parte);
-    });
+    const frases = [].concat(PERFIL.manchete || PERFIL.nome);
+    for (const frase of frases) {
+      const linha = el("span", { class: "manchete-frase" });
+      String(frase).split(/(\*[^*]+\*)/).forEach((parte) => {
+        if (/^\*[^*]+\*$/.test(parte)) linha.append(el("em", {}, parte.slice(1, -1)));
+        else if (parte) linha.append(parte);
+      });
+      manchete.append(linha);
+    }
 
     $("[data-intro]").textContent = PERFIL.intro || "";
 

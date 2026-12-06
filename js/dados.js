@@ -12,8 +12,12 @@ const PERFIL = {
   titulo: "Dados, IA & Automação",
   localizacao: "Guarulhos, SP",
 
-  // Frase principal do topo. O trecho entre *asteriscos* ganha a cor de destaque.
-  manchete: "Dados e IA com os pés na *operação*.",
+  // Frases principais do topo (uma por linha da lista).
+  // O trecho entre *asteriscos* ganha a cor de destaque.
+  manchete: [
+    "*Análise de dados* que realmente auxilia na tomada de decisões e alavanca resultados.",
+    "*IA em produção* que realmente é sustentável e faz sentido na operação.",
+  ],
 
   intro:
     "Sou Diogo Albuquerque. Treino agentes de IA em produção, meço o que eles entregam com SQL e Power BI e automatizo o que é repetitivo com n8n e Python. Antes da tecnologia, trabalhei com logística e transportes, e é de lá que vem meu olhar para processos.",
