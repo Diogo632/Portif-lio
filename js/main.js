@@ -83,19 +83,6 @@
     for (const [k, v] of linhas) ficha.append(el("div", { class: "ficha-linha" }, el("dt", {}, k), el("dd", {}, v)));
   }
 
-  /* ---------------- Atuação ---------------- */
-  function montarFrentes() {
-    const alvo = $("[data-frentes]");
-    const frentes = PERFIL.frentes || [];
-    if (!frentes.length) return esconderSecao("atuacao");
-    for (const f of frentes) {
-      alvo.append(el("li", { class: "frente" },
-        el("h3", {}, f.titulo),
-        f.texto ? el("p", {}, f.texto) : null,
-        f.ferramentas && f.ferramentas.length ? el("p", { class: "ferramentas" }, f.ferramentas.join(" · ")) : null));
-    }
-  }
-
   /* ---------------- Projetos ---------------- */
   function montarProjetos() {
     const alvo = $("[data-projetos]");
@@ -181,7 +168,6 @@
 
   montarCapa();
   montarSobre();
-  montarFrentes();
   montarProjetos();
   montarContato();
   montarTema();

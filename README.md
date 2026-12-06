@@ -22,7 +22,6 @@ Quase tudo se faz no arquivo **`js/dados.js`**. Campos vazios (`""`) não aparec
   - `intro`: o parágrafo de apresentação.
   - `numeros`: os indicadores da faixa do topo (valor + rótulo).
   - `sobre`: os princípios da seção "Como eu trabalho" (título + texto).
-  - `frentes`: os blocos da seção "O que eu faço hoje" (título, texto e ferramentas).
   - `atualmente`: o cargo atual, que aparece na ficha da seção "Como eu trabalho".
   - `formacao` e `links`: formação, LinkedIn, GitHub, e-mail e currículo.
 - **`PROJETOS`**: os projetos. Para adicionar um, copie um bloco `{ ... }`, cole na lista e preencha:

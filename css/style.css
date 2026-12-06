@@ -368,7 +368,7 @@ button { font: inherit; color: inherit; }
   text-wrap: balance;
 }
 
-/* texto auxiliar em mono (ferramentas, tags) */
+/* texto auxiliar em mono (tags dos projetos) */
 .ferramentas {
   margin-top: 14px;
   font-family: var(--mono);
@@ -419,41 +419,6 @@ button { font: inherit; color: inherit; }
   color: var(--tinta-3);
 }
 .ficha dd { font-size: 0.95rem; line-height: 1.5; }
-
-/* ---------------- Atuação ---------------- */
-.frentes {
-  display: grid;
-  margin-left: var(--recuo);
-}
-@media (min-width: 640px) {
-  .frentes { grid-template-columns: 1fr 1fr; column-gap: 40px; }
-}
-
-.frente {
-  position: relative;
-  padding: 22px 0 30px;
-  border-top: 1px solid var(--regua);
-}
-.frente::before {
-  content: "";
-  position: absolute;
-  top: -1px;
-  left: 0;
-  width: 36px;
-  height: 3px;
-  background: var(--sinal);
-}
-.frente h3 {
-  font-family: var(--cond);
-  font-weight: 600;
-  font-size: 1.45rem;
-  line-height: 1.15;
-}
-.frente p:not(.ferramentas) {
-  margin-top: 8px;
-  max-width: 34rem;
-  color: var(--tinta-2);
-}
 
 /* ---------------- Projetos ---------------- */
 .projetos {

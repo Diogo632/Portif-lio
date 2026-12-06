@@ -52,30 +52,6 @@ const PERFIL = {
     },
   ],
 
-  // Seção "O que eu faço hoje".
-  frentes: [
-    {
-      titulo: "Agentes de IA",
-      texto: "Treino, valido e evoluo agentes que fazem o atendimento N1, cuidando dos prompts e da base de conhecimento.",
-      ferramentas: ["Engenharia de prompts", "RAG", "Embeddings"],
-    },
-    {
-      titulo: "Dados e BI",
-      texto: "Extraio e analiso os dados dos atendimentos para medir a assertividade da IA e encontrar onde melhorar.",
-      ferramentas: ["SQL Server", "Power BI", "Python"],
-    },
-    {
-      titulo: "Automação",
-      texto: "Construo fluxos que tiram o trabalho manual do caminho e deixam a operação mais rápida.",
-      ferramentas: ["n8n", "Python", "Webhooks"],
-    },
-    {
-      titulo: "Integrações",
-      texto: "Conecto sistemas por APIs REST e SOAP, do mapeamento do processo ao teste do payload.",
-      ferramentas: ["APIs REST", "SOAP", "JSON / XML", "Postman"],
-    },
-  ],
-
   links: {
     linkedin: "https://www.linkedin.com/in/diogo-albuquerque-5312811b8",
     github: "https://github.com/Diogo632",
