@@ -1,4 +1,4 @@
-/* Monta a página a partir de PERFIL, EXPERIENCIA e PROJETOS (js/dados.js). */
+/* Monta a página a partir de PERFIL e PROJETOS (js/dados.js). */
 (function () {
   "use strict";
 
@@ -20,45 +20,9 @@
     return n;
   }
 
-  const EXP = typeof EXPERIENCIA !== "undefined" ? EXPERIENCIA : [];
   const PROJ = typeof PROJETOS !== "undefined" ? PROJETOS : [];
 
-  /* ---------------- Datas ---------------- */
-  const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
   const hoje = new Date();
-  const AGORA = hoje.getFullYear() + (hoje.getMonth() + hoje.getDate() / 31) / 12;
-
-  // "out. 2022 – mar. 2023" -> { ini: 2022.75, fim: 2023.25, atual: false }  (fim inclui o mês final)
-  function lerPeriodo(txt) {
-    const t = String(txt || "").toLowerCase();
-    const datas = [...t.matchAll(/(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)[a-zç]*\.?\s*(?:de\s+)?(\d{4})/g)]
-      .map((m) => Number(m[2]) + MESES.indexOf(m[1]) / 12);
-    if (!datas.length) return null;
-    const atual = /atual|hoje|presente/.test(t);
-    const fim = atual ? AGORA : (datas[1] ?? datas[0]) + 1 / 12;
-    return { ini: datas[0], fim: Math.max(fim, datas[0] + 1 / 12), atual };
-  }
-
-  function mesAno(v) {
-    const ano = Math.floor(v + 1e-6);
-    const mes = Math.min(11, Math.round((v - ano) * 12));
-    return `${MESES[mes]}. ${ano}`;
-  }
-
-  // Período total de uma experiência, a partir dos cargos.
-  function periodoEmpresa(x) {
-    const ps = (x.cargos || []).map((c) => lerPeriodo(c.periodo)).filter(Boolean);
-    if (!ps.length) return null;
-    return {
-      ini: Math.min(...ps.map((p) => p.ini)),
-      fim: Math.max(...ps.map((p) => p.fim)),
-      atual: ps.some((p) => p.atual),
-    };
-  }
-
-  // Área -> série de cor (a primeira área da lista, a mais recente, ganha o destaque).
-  const AREAS = [...new Set(EXP.map((x) => x.area || ""))];
-  const serie = (area) => "serie-" + Math.min(AREAS.indexOf(area || ""), 2);
 
   /* ---------------- Capa ---------------- */
   function montarCapa() {
@@ -104,11 +68,7 @@
 
     const linhas = [];
     if (PERFIL.localizacao) linhas.push(["Base", PERFIL.localizacao]);
-    const atual = EXP.find((x) => (x.cargos || []).some((c) => /atual/i.test(c.periodo || "")));
-    if (atual) {
-      const cargo = atual.cargos.find((c) => /atual/i.test(c.periodo || ""));
-      linhas.push(["Atualmente", `${cargo.titulo}, ${atual.empresa}`]);
-    }
+    if (PERFIL.atualmente) linhas.push(["Atualmente", PERFIL.atualmente]);
     if (PERFIL.titulo) linhas.push(["Foco", PERFIL.titulo]);
     for (const f of PERFIL.formacao || []) {
       const txt = [f.curso, f.instituicao, f.periodo].filter(Boolean).join(", ");
@@ -129,32 +89,6 @@
         el("h3", {}, f.titulo),
         f.texto ? el("p", {}, f.texto) : null,
         f.ferramentas && f.ferramentas.length ? el("p", { class: "ferramentas" }, f.ferramentas.join(" · ")) : null));
-    }
-  }
-
-  /* ---------------- Registros de experiência ---------------- */
-  function montarExperiencia() {
-    const alvo = $("[data-experiencia]");
-    if (!EXP.length) return esconderSecao("trajetoria");
-
-    for (const x of EXP) {
-      const p = periodoEmpresa(x);
-      const periodo = p ? `${mesAno(p.ini)} – ${p.atual ? "hoje" : mesAno(p.fim - 1 / 12)}` : x.periodo || "";
-      const cargos = x.cargos || [];
-
-      alvo.append(el("li", { class: "registro" + (p && p.atual ? " registro-atual" : "") },
-        el("div", { class: "reg-lado" },
-          el("p", { class: "reg-periodo" }, periodo),
-          x.area ? el("p", { class: "reg-area" }, el("i", { class: serie(x.area) }), x.area) : null),
-        el("div", { class: "reg-principal" },
-          el("h3", {}, x.empresa),
-          x.local ? el("p", { class: "reg-local" }, x.local) : null,
-          cargos.length ? el("ul", { class: "reg-cargos" }, cargos.map((c) =>
-            el("li", {}, el("span", { class: "reg-cargo" }, c.titulo), el("span", { class: "reg-cargo-periodo" }, c.periodo)))) : null),
-        el("div", { class: "reg-texto" },
-          x.resumo ? el("p", {}, x.resumo) : null,
-          x.destaques && x.destaques.length ? el("ul", { class: "reg-destaques" }, x.destaques.map((d) => el("li", {}, d))) : null,
-          x.tags && x.tags.length ? el("p", { class: "ferramentas" }, x.tags.join(" · ")) : null)));
     }
   }
 
@@ -244,7 +178,6 @@
   montarCapa();
   montarSobre();
   montarFrentes();
-  montarExperiencia();
   montarProjetos();
   montarContato();
   montarTema();

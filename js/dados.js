@@ -11,6 +11,7 @@ const PERFIL = {
   nome: "Diogo Albuquerque",
   titulo: "Dados, IA & Automação",
   localizacao: "Guarulhos, SP",
+  atualmente: "Analista de Suporte Júnior II, Active Corp",
 
   // Frase principal do topo. O trecho entre *asteriscos* ganha a cor de destaque.
   // Também aceita uma lista de frases: ["frase 1", "frase 2"].
@@ -72,70 +73,6 @@ const PERFIL = {
     curriculo: "", // ex.: "assets/curriculo.pdf"
   },
 };
-
-/* --------------------------------------------------------------------------
-   EXPERIÊNCIA (da mais recente para a mais antiga)
-   - area:      "Tecnologia" ou "Logística e transportes" (define a cor do marcador)
-   - cargos:    um ou mais cargos na mesma empresa, do mais recente ao mais antigo.
-                Use o formato "mês. ano – mês. ano" (ex.: "out. 2022 – mar. 2023")
-                e "atual" para o cargo de hoje.
-   - resumo:    uma frase sobre o trabalho (opcional)
-   - destaques: lista de realizações (opcional)
-   - tags:      ferramentas e competências (opcional)
-   -------------------------------------------------------------------------- */
-const EXPERIENCIA = [
-  {
-    area: "Tecnologia",
-    empresa: "Active Corp",
-    local: "Guarulhos, SP",
-    cargos: [
-      { titulo: "Analista de Suporte Júnior II", periodo: "jan. 2026 – atual" },
-      { titulo: "Analista de Suporte Júnior", periodo: "jan. 2025 – jan. 2026" },
-      { titulo: "Analista de Suporte Trainee", periodo: "dez. 2023 – jan. 2025" },
-    ],
-    resumo: "",
-    destaques: [
-      "Treinamento, validação e evolução de agentes de IA para atendimento N1 integrados ao WhatsApp e ao Bitrix24, com engenharia de prompts e evolução contínua da base de conhecimento.",
-      "Análise dos atendimentos feitos pela IA (desempenho, assertividade e pontos de melhoria) e criação de dashboards de indicadores em Power BI.",
-      "Automações e fluxos de trabalho com n8n e Python, reduzindo atividades manuais e aumentando a eficiência operacional.",
-      "Integrações com sistemas de terceiros via APIs REST e SOAP: webhooks, payloads em XML e JSON e testes com Postman e Boomerang.",
-      "Levantamento de requisitos e mapeamento de processos com clientes e equipes de TI, propondo melhorias junto aos times de produto e desenvolvimento.",
-      "Suporte especializado aos sistemas ActiveTrans, OnSupply e TudoEntregue: análise de incidentes, reprodução de bugs, validação de correções e consultas em SQL Server.",
-    ],
-    tags: ["Agentes de IA", "Engenharia de prompts", "n8n", "Python", "Power BI", "SQL Server", "APIs REST/SOAP", "Postman"],
-  },
-  {
-    area: "Logística e transportes",
-    empresa: "TSA Cargo Transportes",
-    local: "Guarulhos, SP",
-    cargos: [{ titulo: "Analista de Logística", periodo: "mar. 2023 – dez. 2023" }],
-    resumo: "Gestão e contratação de agregados para as filiais de Guarulhos, Campinas e São Vicente, negociação de fretes e controle de custos logísticos.",
-  },
-  {
-    area: "Logística e transportes",
-    empresa: "Novorumo Transportes",
-    local: "Guarulhos, SP",
-    cargos: [
-      { titulo: "Analista de Logística", periodo: "out. 2022 – mar. 2023" },
-      { titulo: "Assistente de Logística", periodo: "jun. 2021 – out. 2022" },
-    ],
-    resumo: "Planejamento de transportes e programação de frota, contratação de agregados, negociação de fretes e emissão de CT-e, MDF-e e CIOT.",
-  },
-  {
-    area: "Logística e transportes",
-    empresa: "GEFCO",
-    local: "Guarulhos, SP",
-    cargos: [{ titulo: "Auxiliar Administrativo", periodo: "set. 2018 – mai. 2019" }],
-    resumo: "Análise de fretes, pedágios e rotas, cadastro na gerenciadora de riscos e abertura de viagens.",
-  },
-  {
-    area: "Logística e transportes",
-    empresa: "Grupo Prime Cargo",
-    local: "São Paulo, SP",
-    cargos: [{ titulo: "Auxiliar Administrativo", periodo: "mar. 2016 – set. 2017" }],
-    resumo: "Controle de pagamentos de parceiros e agentes e acompanhamento de cargas perecíveis e secas.",
-  },
-];
 
 /* --------------------------------------------------------------------------
    PROJETOS

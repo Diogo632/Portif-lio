@@ -15,8 +15,6 @@
   --regua: #d6d2c8;
   --sinal: #d24a1c;
   --sinal-texto: #b23d12;
-  --serie-1: #8f8a7e;
-  --serie-2: #c2bdb1;
 
   --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --cond: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
@@ -39,8 +37,6 @@
     --regua: #2e2f31;
     --sinal: #ff6b3d;
     --sinal-texto: #ff8358;
-    --serie-1: #77736a;
-    --serie-2: #4d4b46;
     color-scheme: dark;
   }
 }
@@ -54,8 +50,6 @@
   --regua: #2e2f31;
   --sinal: #ff6b3d;
   --sinal-texto: #ff8358;
-  --serie-1: #77736a;
-  --serie-2: #4d4b46;
   color-scheme: dark;
 }
 
@@ -446,75 +440,6 @@ button { font: inherit; color: inherit; }
   margin-top: 8px;
   max-width: 34rem;
   color: var(--tinta-2);
-}
-
-/* cores das áreas (quadradinho ao lado de cada experiência) */
-.serie-0 { background: var(--sinal); }
-.serie-1 { background: var(--serie-1); }
-.serie-2 { background: var(--serie-2); }
-
-/* ---------------- Registros de experiência ---------------- */
-.registros { border-bottom: 1px solid var(--regua); }
-
-.registro {
-  display: grid;
-  gap: 10px;
-  padding: 24px 0 28px;
-  border-top: 1px solid var(--regua);
-}
-@media (min-width: 640px) {
-  .registro { grid-template-columns: 170px 1fr; column-gap: 24px; }
-  .reg-texto { grid-column: 2; }
-}
-@media (min-width: 1000px) {
-  .registro { grid-template-columns: 200px minmax(0, 1fr) minmax(0, 1.55fr); column-gap: 16px 40px; }
-  .reg-texto { grid-column: auto; }
-}
-
-.reg-periodo {
-  font-family: var(--mono);
-  font-size: 0.8rem;
-  color: var(--tinta-2);
-}
-.registro-atual .reg-periodo { color: var(--sinal-texto); }
-.reg-area i { display: inline-block; width: 11px; height: 11px; }
-.reg-area {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  margin-top: 6px;
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  color: var(--tinta-3);
-}
-
-.reg-principal h3 {
-  font-family: var(--cond);
-  font-weight: 600;
-  font-size: 1.4rem;
-  line-height: 1.15;
-}
-.reg-local { font-size: 0.85rem; color: var(--tinta-3); }
-.reg-cargos { display: grid; gap: 8px; margin-top: 12px; }
-.reg-cargos li { display: grid; line-height: 1.35; }
-.reg-cargo { font-size: 0.95rem; font-weight: 500; }
-.reg-cargo-periodo { font-family: var(--mono); font-size: 0.72rem; color: var(--tinta-3); }
-
-.reg-texto { color: var(--tinta-2); }
-.reg-destaques { display: grid; gap: 9px; }
-.reg-destaques li {
-  position: relative;
-  padding-left: 18px;
-  font-size: 0.97rem;
-}
-.reg-destaques li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.72em;
-  width: 9px;
-  height: 2px;
-  background: var(--sinal);
 }
 
 /* ---------------- Projetos ---------------- */

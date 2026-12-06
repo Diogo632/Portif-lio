@@ -7,7 +7,7 @@ Portfólio pessoal com foco em dados, IA e automação. Feito com HTML, CSS e Ja
 ```
 index.html          → estrutura da página e títulos das seções
 css/style.css       → visual (cores, fontes, layout)
-js/dados.js         → SEUS DADOS: perfil, experiência e projetos  ← edite aqui
+js/dados.js         → SEUS DADOS: perfil e projetos  ← edite aqui
 js/main.js          → monta a página a partir de dados.js
 assets/             → favicon, imagens e (opcional) currículo em PDF
 assets/projetos/    → imagens dos projetos
@@ -23,8 +23,8 @@ Quase tudo se faz no arquivo **`js/dados.js`**. Campos vazios (`""`) não aparec
   - `numeros`: os indicadores da faixa do topo (valor + rótulo).
   - `sobre`: os parágrafos da seção "Quem sou".
   - `frentes`: os blocos da seção "O que eu faço hoje" (título, texto e ferramentas).
+  - `atualmente`: o cargo atual, que aparece na ficha da seção "Quem sou".
   - `formacao` e `links`: formação, LinkedIn, GitHub, e-mail e currículo.
-- **`EXPERIENCIA`**: a trajetória profissional. Use períodos no formato `"out. 2022 – mar. 2023"` e `"atual"` para o cargo de hoje. A `area` define a cor do marcador ao lado de cada experiência.
 - **`PROJETOS`**: os projetos. Para adicionar um, copie um bloco `{ ... }`, cole na lista e preencha:
 
 ```js
