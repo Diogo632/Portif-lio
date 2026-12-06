@@ -388,7 +388,19 @@ button { font: inherit; color: inherit; }
 }
 
 .sobre-texto { display: grid; gap: 18px; align-content: start; color: var(--tinta-2); }
-.sobre-texto p:first-child { font-size: 1.2rem; line-height: 1.5; color: var(--tinta); }
+.sobre-texto > p:first-child { font-size: 1.2rem; line-height: 1.5; color: var(--tinta); }
+
+.sobre-texto:has(.principio) { gap: 0; }
+.principio { padding: 20px 0 22px; border-top: 1px solid var(--regua); }
+.principio:first-child { padding-top: 0; border-top: 0; }
+.principio h3 {
+  font-family: var(--cond);
+  font-weight: 600;
+  font-size: clamp(1.35rem, 2.4vw, 1.65rem);
+  line-height: 1.15;
+  color: var(--tinta);
+}
+.principio p { margin-top: 8px; max-width: 36rem; }
 
 .ficha { align-self: start; border-bottom: 1px solid var(--regua); }
 .ficha-linha {

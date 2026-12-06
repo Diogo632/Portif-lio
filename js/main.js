@@ -63,8 +63,12 @@
 
   /* ---------------- Sobre ---------------- */
   function montarSobre() {
+    // Itens com título viram princípios; textos simples viram parágrafos.
     const sobre = $("[data-sobre]");
-    for (const p of PERFIL.sobre || []) sobre.append(el("p", {}, p));
+    for (const item of PERFIL.sobre || []) {
+      if (typeof item === "string") sobre.append(el("p", {}, item));
+      else sobre.append(el("div", { class: "principio" }, el("h3", {}, item.titulo), item.texto ? el("p", {}, item.texto) : null));
+    }
 
     const linhas = [];
     if (PERFIL.localizacao) linhas.push(["Base", PERFIL.localizacao]);

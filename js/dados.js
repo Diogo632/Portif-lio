@@ -27,11 +27,21 @@ const PERFIL = {
     { valor: "N1/N2", rotulo: "atuando no N1 e N2, acompanhando performance e treinamento dos agentes de IA no N1" },
   ],
 
-  // Seção "Quem sou". Cada item vira um parágrafo.
+  // Seção "Como eu trabalho": princípios com título e texto.
+  // (Também aceita texto simples: cada item vira um parágrafo.)
   sobre: [
-    "Estou na Active Corp desde 2023, quando entrei como trainee. Hoje trabalho com os agentes de IA que atendem clientes pelo WhatsApp e pelo Bitrix24: avalio as respostas, ajusto prompts e base de conhecimento e acompanho os indicadores em dashboards de Power BI.",
-    "Antes disso, passei por transportadoras e operadores logísticos, planejando cargas, negociando fretes, emitindo CT-e e MDF-e e lidando com gerenciadoras de risco. Conhecer a operação por dentro me ajuda a fazer as perguntas certas antes de automatizar qualquer coisa.",
-    "Estudo na UNINTER e uso este espaço para documentar os projetos que desenvolvo.",
+    {
+      titulo: "Primeiro o processo, depois a ferramenta.",
+      texto: "Antes de automatizar ou colocar IA em algo, entendo como a operação funciona de verdade. Foi isso que a logística me ensinou.",
+    },
+    {
+      titulo: "O que não é medido não melhora.",
+      texto: "Acompanho a performance dos agentes com dados e dashboards, e são esses números que guiam cada ajuste.",
+    },
+    {
+      titulo: "IA precisa se sustentar no dia a dia.",
+      texto: "Prefiro soluções que a equipe entende e de fato são viáveis de se manter, a protótipos que impressionam e não duram.",
+    },
   ],
 
   formacao: [
