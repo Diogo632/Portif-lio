@@ -263,8 +263,8 @@ button { font: inherit; color: inherit; }
   margin: 32px 0 40px;
   font-family: var(--cond);
   font-weight: 600;
-  font-size: clamp(2rem, 4.5vw, 3.6rem);
-  line-height: 1.04;
+  font-size: clamp(2.2rem, 5.2vw, 4.3rem);
+  line-height: 1.02;
   letter-spacing: -0.015em;
 }
 .manchete-frase {

@@ -18,7 +18,7 @@ assets/projetos/    → imagens dos projetos
 Quase tudo se faz no arquivo **`js/dados.js`**. Campos vazios (`""`) não aparecem no site.
 
 - **`PERFIL`**
-  - `manchete`: as frases grandes do topo (uma por item da lista). O trecho entre `*asteriscos*` ganha a cor de destaque.
+  - `manchete`: a frase grande do topo (ou uma lista de frases, uma por linha). O trecho entre `*asteriscos*` ganha a cor de destaque.
   - `intro`: o parágrafo de apresentação.
   - `numeros`: os indicadores da faixa do topo (valor + rótulo).
   - `sobre`: os parágrafos da seção "Quem sou".
