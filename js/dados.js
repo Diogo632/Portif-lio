@@ -14,7 +14,7 @@ const PERFIL = {
 
   // Frase principal do topo. O trecho entre *asteriscos* ganha a cor de destaque.
   // Também aceita uma lista de frases: ["frase 1", "frase 2"].
-  manchete: "*Análise de dados* que orienta decisões e *IA em produção* que se sustenta na operação.",
+  manchete: "*Análise de dados* que orienta decisões e *IA* que se sustenta na operação.",
 
   intro:
     "Sou Diogo Albuquerque. Treino agentes de IA em produção, meço o que eles entregam com SQL e Power BI e automatizo o que é repetitivo com n8n e Python. Antes da tecnologia, trabalhei com logística e transportes, e é de lá que vem meu olhar para processos.",
