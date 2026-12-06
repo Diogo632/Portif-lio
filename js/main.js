@@ -127,83 +127,6 @@
     }
   }
 
-  /* ---------------- Gráfico da trajetória ---------------- */
-  function montarGrafico() {
-    const linhas = EXP.map((x) => {
-      const segs = (x.cargos || [])
-        .map((c) => ({ ...lerPeriodo(c.periodo), cargo: c }))
-        .filter((s) => s.ini != null)
-        .sort((a, b) => a.ini - b.ini);
-      // cargos seguidos não se sobrepõem
-      for (let i = 1; i < segs.length; i++) if (segs[i].ini < segs[i - 1].fim) segs[i - 1].fim = segs[i].ini;
-      return { x, segs };
-    }).filter((l) => l.segs.length).reverse(); // mais antiga em cima
-
-    const figura = $("[data-grafico]");
-    if (!linhas.length) { figura.remove(); return; }
-
-    const inicio = Math.floor(Math.min(...linhas.map((l) => l.segs[0].ini)));
-    const fim = Math.ceil(Math.max(...linhas.map((l) => l.segs[l.segs.length - 1].fim)) + 0.01);
-    const pos = (v) => ((v - inicio) / (fim - inicio)) * 100;
-
-    const area = $("[data-grafico-area]");
-    const plano = el("div", { class: "g-plano" });
-
-    // grade de anos e eixo
-    const eixo = el("div", { class: "g-eixo" });
-    for (let ano = inicio; ano <= fim; ano++) {
-      const x = pos(ano);
-      plano.append(el("span", { class: "g-grade", style: `left:${x}%` }));
-      const borda = ano === inicio ? " g-ano-ini" : ano === fim ? " g-ano-fim" : "";
-      eixo.append(el("span", { class: "g-ano" + borda + ((ano - inicio) % 2 ? " g-ano-impar" : ""), style: `left:${x}%` }, String(ano)));
-    }
-
-    // marcos: virada de área e hoje
-    if (AREAS.length > 1) {
-      const recentes = EXP.filter((x) => (x.area || "") === AREAS[0]).map(periodoEmpresa).filter(Boolean);
-      if (recentes.length) {
-        const virada = Math.min(...recentes.map((p) => p.ini));
-        plano.append(el("span", { class: "g-marco g-marco-virada", style: `left:${pos(virada)}%` },
-          el("span", { class: "g-marco-rotulo" }, `virada para ${AREAS[0].toLowerCase()} · ${mesAno(virada)}`)));
-      }
-    }
-    if (AGORA <= fim) {
-      plano.append(el("span", { class: "g-marco g-marco-hoje", style: `left:${pos(AGORA)}%` },
-        el("span", { class: "g-marco-rotulo" }, "hoje")));
-    }
-
-    const corpo = el("div", { class: "g-linhas" });
-    linhas.forEach(({ x, segs }, i) => {
-      const a = pos(segs[0].ini);
-      const b = pos(segs[segs.length - 1].fim);
-      const rotulo = a > 55
-        ? el("span", { class: "g-rotulo", style: `right:${100 - b}%; text-align:right` }, x.empresa)
-        : el("span", { class: "g-rotulo", style: `left:${a}%` }, x.empresa);
-      corpo.append(el("div", { class: "g-linha", style: `--i:${i}` },
-        rotulo,
-        segs.map((s) => el("span", {
-          class: "g-barra " + serie(x.area),
-          style: `left:${pos(s.ini)}%; width:${pos(s.fim) - pos(s.ini)}%`,
-          title: `${s.cargo.titulo} · ${s.cargo.periodo}`,
-        }))));
-    });
-
-    plano.append(corpo, eixo);
-    area.append(plano);
-
-    // legenda
-    $("[data-legenda]").append(...AREAS.filter(Boolean).map((nome) =>
-      el("span", { class: "legenda-item" }, el("i", { class: serie(nome) }), nome)));
-
-    // anima as barras quando o gráfico aparece
-    if ("IntersectionObserver" in window) {
-      const obs = new IntersectionObserver((ents) => {
-        if (ents.some((e) => e.isIntersecting)) { figura.classList.add("visivel"); obs.disconnect(); }
-      }, { threshold: 0.25 });
-      obs.observe(figura);
-    } else figura.classList.add("visivel");
-  }
-
   /* ---------------- Registros de experiência ---------------- */
   function montarExperiencia() {
     const alvo = $("[data-experiencia]");
@@ -316,7 +239,6 @@
   montarCapa();
   montarSobre();
   montarFrentes();
-  montarGrafico();
   montarExperiencia();
   montarProjetos();
   montarContato();

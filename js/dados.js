@@ -74,11 +74,10 @@ const PERFIL = {
 
 /* --------------------------------------------------------------------------
    EXPERIÊNCIA (da mais recente para a mais antiga)
-   - area:      "Tecnologia" ou "Logística e transportes" (define a cor no gráfico)
+   - area:      "Tecnologia" ou "Logística e transportes" (define a cor do marcador)
    - cargos:    um ou mais cargos na mesma empresa, do mais recente ao mais antigo.
-                O período precisa seguir o formato "mês. ano – mês. ano"
-                (ex.: "out. 2022 – mar. 2023"); use "atual" para o cargo de hoje.
-                É daqui que sai o gráfico da trajetória.
+                Use o formato "mês. ano – mês. ano" (ex.: "out. 2022 – mar. 2023")
+                e "atual" para o cargo de hoje.
    - resumo:    uma frase sobre o trabalho (opcional)
    - destaques: lista de realizações (opcional)
    - tags:      ferramentas e competências (opcional)

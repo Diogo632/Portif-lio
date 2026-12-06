@@ -442,122 +442,10 @@ button { font: inherit; color: inherit; }
   color: var(--tinta-2);
 }
 
-/* ---------------- Gráfico da trajetória ---------------- */
-.grafico { margin-bottom: 48px; }
-
-.grafico-legenda {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 22px;
-  margin-bottom: 10px;
-  font-family: var(--mono);
-  font-size: 0.74rem;
-  color: var(--tinta-2);
-}
-.legenda-item { display: inline-flex; align-items: center; gap: 8px; }
-.legenda-item i, .reg-area i { display: inline-block; width: 11px; height: 11px; }
-
+/* cores das áreas (quadradinho ao lado de cada experiência) */
 .serie-0 { background: var(--sinal); }
 .serie-1 { background: var(--serie-1); }
 .serie-2 { background: var(--serie-2); }
-
-.g-plano {
-  position: relative;
-  padding: 34px 0 32px;
-}
-
-.g-grade {
-  position: absolute;
-  top: 34px;
-  bottom: 32px;
-  width: 1px;
-  background: var(--regua);
-}
-
-.g-marco {
-  position: absolute;
-  top: 0;
-  bottom: 32px;
-  border-left: 1px dashed var(--tinta-3);
-}
-.g-marco-rotulo {
-  position: absolute;
-  top: 6px;
-  right: 7px;
-  white-space: nowrap;
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  color: var(--tinta-2);
-}
-.g-marco-virada { border-left-color: var(--sinal); }
-.g-marco-virada .g-marco-rotulo { color: var(--sinal-texto); }
-
-.g-linhas { position: relative; }
-
-.g-linha {
-  position: relative;
-  height: 52px;
-}
-
-.g-rotulo {
-  position: absolute;
-  top: 6px;
-  z-index: 1;
-  padding: 0 5px;
-  margin-inline: -5px;
-  background: var(--papel);
-  font-size: 0.86rem;
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-.g-barra {
-  position: absolute;
-  bottom: 9px;
-  height: 14px;
-  box-shadow: inset -2px 0 0 var(--papel);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i) * 110ms);
-}
-.grafico.visivel .g-barra { transform: none; }
-
-.g-eixo {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 32px;
-  border-top: 1px solid var(--tinta);
-}
-.g-ano {
-  position: absolute;
-  top: 8px;
-  transform: translateX(-50%);
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  color: var(--tinta-3);
-}
-.g-ano-ini { transform: none; }
-.g-ano-fim { transform: translateX(-100%); }
-@media (max-width: 640px) {
-  .g-ano-impar { display: none; }
-}
-
-.grafico-nota {
-  margin-top: 14px;
-  max-width: 48rem;
-  font-size: 0.85rem;
-  color: var(--tinta-3);
-}
-.fig {
-  margin-right: 6px;
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--tinta-2);
-}
 
 /* ---------------- Registros de experiência ---------------- */
 .registros { border-bottom: 1px solid var(--regua); }
@@ -583,6 +471,7 @@ button { font: inherit; color: inherit; }
   color: var(--tinta-2);
 }
 .registro-atual .reg-periodo { color: var(--sinal-texto); }
+.reg-area i { display: inline-block; width: 11px; height: 11px; }
 .reg-area {
   display: flex;
   align-items: center;
@@ -719,6 +608,5 @@ button { font: inherit; color: inherit; }
 /* ---------------- Menos movimento ---------------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .g-barra { transition: none; transform: none; }
   * { transition-duration: 0.01ms !important; }
 }
