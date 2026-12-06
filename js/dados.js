@@ -17,7 +17,7 @@ const PERFIL = {
   manchete: "*Análise de dados* que orienta decisões e *IA* que se sustenta na operação.",
 
   intro:
-    "Sou Diogo Albuquerque. Treino agentes de IA em produção, meço o que eles entregam com SQL e Power BI e automatizo o que é repetitivo com n8n e Python. Antes da tecnologia, trabalhei com logística e transportes, e é de lá que vem meu olhar para processos.",
+    "Crio automações, treino agentes de IA em produção e analiso dados que realmente auxiliam na tomada de decisão. Atualmente atuo como analista de suporte na Active Corp, empresa que desenvolve sistemas para operações logísticas. Como vim de uma trajetória em logística, compreendo todos os processos de supply chain e transporte. Hoje uso esse conhecimento, aliado à tecnologia, para criar soluções internas e melhorar a experiência do cliente.",
 
   // Indicadores da faixa do topo.
   numeros: [
