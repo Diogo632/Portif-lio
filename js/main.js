@@ -102,12 +102,14 @@
       alvo.append(el("li", { class: "projeto" },
         el("div", { class: "proj-cab" },
           el("h3", {}, titulo),
-          p.ano ? el("p", { class: "proj-ano" }, p.ano) : null),
+          p.ano ? el("p", { class: "proj-ano" }, p.ano) : null,
+          // Miniatura pequena da imagem, abaixo do título. Clicar abre a imagem inteira.
+          p.imagem ? el("a", { class: "proj-imagem", href: p.imagem, target: "_blank", rel: "noopener", title: "Ver a imagem inteira" },
+            el("img", { src: p.imagem, alt: `Tela do projeto ${p.titulo}`, loading: "lazy" })) : null),
         el("div", { class: "proj-corpo" },
           p.descricao ? el("p", { class: "proj-desc" }, p.descricao) : null,
           p.tags && p.tags.length ? el("p", { class: "ferramentas" }, p.tags.join(" · ")) : null,
-          links.length ? el("p", { class: "proj-links" }, links) : null),
-        p.imagem ? el("figure", { class: "proj-imagem" }, el("img", { src: p.imagem, alt: `Imagem do projeto ${p.titulo}`, loading: "lazy" })) : null));
+          links.length ? el("p", { class: "proj-links" }, links) : null)));
     }
   }
 
