@@ -93,9 +93,15 @@
       if (p.demo) links.push(el("a", { href: p.demo, target: "_blank", rel: "noopener" }, "Ver projeto ↗"));
       if (p.codigo) links.push(el("a", { href: p.codigo, target: "_blank", rel: "noopener" }, "Código ↗"));
 
+      // O título do card também abre o projeto (demo, ou o código se não houver demo).
+      const destino = p.demo || p.codigo;
+      const titulo = destino
+        ? el("a", { href: destino, target: "_blank", rel: "noopener" }, p.titulo)
+        : p.titulo;
+
       alvo.append(el("li", { class: "projeto" },
         el("div", { class: "proj-cab" },
-          el("h3", {}, p.titulo),
+          el("h3", {}, titulo),
           p.ano ? el("p", { class: "proj-ano" }, p.ano) : null),
         el("div", { class: "proj-corpo" },
           p.descricao ? el("p", { class: "proj-desc" }, p.descricao) : null,
