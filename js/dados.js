@@ -75,7 +75,7 @@ const PROJETOS = [
     titulo: "a.rion",
     descricao: "", // TODO: descreva o projeto
     tags: [], // ex.: ["n8n", "Python"]
-    imagem: "",
+    imagem: "assets/projetos/arion-conversa.webp",
     codigo: "https://github.com/Diogo632/arion",
     demo: "",
     ano: "",
