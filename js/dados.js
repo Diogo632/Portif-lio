@@ -76,7 +76,7 @@ const PROJETOS = [
     descricao: "", // TODO: descreva o projeto
     tags: [], // ex.: ["n8n", "Python"]
     imagem: "",
-    codigo: "",
+    codigo: "https://github.com/Diogo632/arion",
     demo: "",
     ano: "",
   },
