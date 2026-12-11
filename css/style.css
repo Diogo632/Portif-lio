@@ -459,8 +459,28 @@ button { font: inherit; color: inherit; }
   padding-bottom: 1px;
 }
 .proj-links a:hover { color: var(--sinal-texto); }
-.proj-imagem { grid-column: 1 / -1; }
-.proj-imagem img { width: 100%; border: 1px solid var(--regua); }
+/* miniatura pequena abaixo do título; clicar abre a imagem inteira */
+.proj-imagem {
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  margin-top: 18px;
+  overflow: hidden;
+  border: 1px solid var(--regua);
+  border-radius: 2px;
+  transition: border-color .15s;
+}
+.proj-imagem img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top left;
+  transition: transform .25s;
+}
+.proj-imagem:hover,
+.proj-imagem:focus-visible { border-color: var(--sinal); }
+.proj-imagem:hover img { transform: scale(1.04); }
 
 /* ---------------- Contato ---------------- */
 .canais { margin-left: var(--recuo); border-bottom: 1px solid var(--regua); }
