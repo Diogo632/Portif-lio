@@ -63,9 +63,14 @@ const PERFIL = {
 /* --------------------------------------------------------------------------
    PROJETOS
    - titulo:    nome do projeto
-   - descricao: o que ele faz e qual foi o seu papel
+   - descricao: o que ele faz e qual foi o seu papel (aparece no card)
+   - detalhes:  lista de pontos que aparecem no painel aberto (opcional)
    - tags:      ferramentas usadas
-   - imagem:    caminho de uma imagem, ex.: "assets/projetos/arion.png" (opcional)
+   - imagem:    imagem principal, ex.: "assets/projetos/arion.webp" (opcional)
+   - legenda:   legenda da imagem principal (opcional)
+   - galeria:   mais imagens para o painel: [{ src: "...", legenda: "..." }] (opcional)
+   - destaque:  true para o projeto que aparece grande no topo (só um)
+   - status:    ex.: "Em produção", "Em desenvolvimento" (opcional)
    - codigo:    link do repositório (só se for público)
    - demo:      link do projeto publicado (opcional)
    - ano:       opcional
@@ -73,9 +78,26 @@ const PERFIL = {
 const PROJETOS = [
   {
     titulo: "a.rion",
-    descricao: "", // TODO: descreva o projeto
-    tags: [], // ex.: ["n8n", "Python"]
+    destaque: true,
+    status: "Projeto pessoal",
+    descricao:
+      "Assistente pessoal de IA em português que roda no próprio computador, com as camadas gratuitas do Gemini e do Groq. Tem memória em notas do Obsidian, voz e um app Android.",
+    detalhes: [
+      "Conversa com memória: lembra fatos e preferências e mostra quais memórias usou em cada resposta.",
+      "Fala e ouve, com um modo de conversa sem as mãos.",
+      "Lembretes, tarefas com cobrança, rotinas em horários marcados e check-in da noite.",
+      "Pesquisa na internet e lê imagens, PDF, áudio, Word, Excel e PowerPoint.",
+      "App Android que funciona com o PC desligado e sincroniza depois.",
+    ],
+    tags: ["Python", "FastAPI", "Gemini", "Groq", "SQLite", "React Native", "Obsidian"],
     imagem: "assets/projetos/arion-conversa.webp",
+    legenda: "Conversa no tema escuro: plano de estudos montado com base nas memórias.",
+    galeria: [
+      { src: "assets/projetos/arion-inicio-claro.webp", legenda: "Tela inicial com sugestões e as tarefas do dia." },
+      { src: "assets/projetos/arion-tarefas.webp", legenda: "Tarefas com cobrança e acompanhamento da semana." },
+      { src: "assets/projetos/arion-memorias.webp", legenda: "Memórias: cada uma é uma nota no Obsidian." },
+      { src: "assets/projetos/arion-celular.webp", legenda: "App Android, tema escuro." },
+    ],
     codigo: "https://github.com/Diogo632/arion",
     demo: "",
     ano: "",

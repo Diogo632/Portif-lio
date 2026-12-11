@@ -84,33 +84,143 @@
   }
 
   /* ---------------- Projetos ---------------- */
+  // O projeto com "destaque: true" (ou o primeiro da lista) ganha um card grande
+  // no topo. Os outros viram cards menores em grade. Clicar em qualquer card
+  // abre um painel com descrição, imagens e tecnologias.
+  function imagensDe(p) {
+    const lista = [];
+    if (p.imagem) lista.push({ src: p.imagem, legenda: p.legenda || "" });
+    for (const g of p.galeria || []) {
+      lista.push(typeof g === "string" ? { src: g, legenda: "" } : g);
+    }
+    return lista;
+  }
+
+  function chips(tags, classe) {
+    if (!tags || !tags.length) return null;
+    return el("ul", { class: classe || "chips", "aria-label": "Tecnologias" },
+      tags.map((t) => el("li", {}, t)));
+  }
+
+  function linksDe(p) {
+    const links = [];
+    if (p.demo) links.push(el("a", { class: "btn-proj btn-proj-cheio", href: p.demo, target: "_blank", rel: "noopener" }, "Ver projeto ", el("span", { "aria-hidden": "true" }, "↗")));
+    if (p.codigo) links.push(el("a", { class: "btn-proj", href: p.codigo, target: "_blank", rel: "noopener" }, "Código ", el("span", { "aria-hidden": "true" }, "↗")));
+    return links;
+  }
+
+  // Efeito de luz que segue o mouse no card (só com mouse, e só se a pessoa
+  // não pediu menos movimento).
+  const semMovimento = matchMedia("(prefers-reduced-motion: reduce)");
+  function luzQueSegue(card) {
+    card.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse" || semMovimento.matches) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+    });
+  }
+
   function montarProjetos() {
     const alvo = $("[data-projetos]");
     if (!PROJ.length) return esconderSecao("projetos");
 
-    for (const p of PROJ) {
-      const links = [];
-      if (p.demo) links.push(el("a", { href: p.demo, target: "_blank", rel: "noopener" }, "Ver projeto ↗"));
-      if (p.codigo) links.push(el("a", { href: p.codigo, target: "_blank", rel: "noopener" }, "Código ↗"));
+    const iDestaque = Math.max(0, PROJ.findIndex((p) => p.destaque));
+    const painel = montarPainel();
 
-      // O título do card também abre o projeto (demo, ou o código se não houver demo).
-      const destino = p.demo || p.codigo;
-      const titulo = destino
-        ? el("a", { href: destino, target: "_blank", rel: "noopener" }, p.titulo)
-        : p.titulo;
+    PROJ.forEach((p, i) => {
+      const grande = i === iDestaque;
+      const imgs = imagensDe(p);
+      const capa = imgs[0];
 
-      alvo.append(el("li", { class: "projeto" },
-        el("div", { class: "proj-cab" },
-          el("h3", {}, titulo),
-          p.ano ? el("p", { class: "proj-ano" }, p.ano) : null,
-          // Miniatura pequena da imagem, abaixo do título. Clicar abre a imagem inteira.
-          p.imagem ? el("a", { class: "proj-imagem", href: p.imagem, target: "_blank", rel: "noopener", title: "Ver a imagem inteira" },
-            el("img", { src: p.imagem, alt: `Tela do projeto ${p.titulo}`, loading: "lazy" })) : null),
-        el("div", { class: "proj-corpo" },
+      const abrir = el("button", { class: "proj-abrir", type: "button", "aria-label": `Ver detalhes de ${p.titulo}` },
+        "Ver detalhes ", el("span", { "aria-hidden": "true" }, "→"));
+
+      const card = el("li", { class: grande ? "projeto projeto-destaque" : "projeto" },
+        capa ? el("div", { class: "proj-midia" },
+          el("img", { src: capa.src, alt: "", loading: grande ? "eager" : "lazy", decoding: "async" }),
+          imgs.length > 1 ? el("span", { class: "proj-qtd" }, `${imgs.length} telas`) : null) : null,
+        el("div", { class: "proj-info" },
+          el("div", { class: "proj-meta" },
+            grande ? el("span", { class: "proj-selo" }, "Em destaque") : null,
+            p.status ? el("span", { class: "proj-status" }, p.status) : null,
+            p.ano ? el("span", { class: "proj-ano" }, p.ano) : null),
+          el("h3", {}, p.titulo),
           p.descricao ? el("p", { class: "proj-desc" }, p.descricao) : null,
-          p.tags && p.tags.length ? el("p", { class: "ferramentas" }, p.tags.join(" · ")) : null,
-          links.length ? el("p", { class: "proj-links" }, links) : null)));
+          chips(p.tags),
+          el("div", { class: "proj-acoes" }, abrir, linksDe(p))));
+
+      // O card todo abre o painel, menos os links de fora.
+      card.addEventListener("click", (e) => {
+        if (e.target.closest("a")) return;
+        painel.abrir(p, abrir);
+      });
+      luzQueSegue(card);
+      alvo.append(card);
+    });
+  }
+
+  function montarPainel() {
+    const fechar = el("button", { class: "painel-fechar", type: "button", "aria-label": "Fechar" },
+      el("span", { "aria-hidden": "true" }, "×"));
+    const corpo = el("div", { class: "painel-corpo" });
+    const dlg = el("dialog", { class: "painel", "aria-labelledby": "painel-titulo" }, fechar, corpo);
+    document.body.append(dlg);
+
+    let origem = null;
+    const sair = () => dlg.close();
+    fechar.addEventListener("click", sair);
+    // clicar fora do conteúdo (no fundo escuro) fecha
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) sair(); });
+    dlg.addEventListener("close", () => {
+      document.documentElement.classList.remove("travado");
+      if (origem) origem.focus();
+    });
+
+    function abrir(p, botao) {
+      origem = botao;
+      const imgs = imagensDe(p);
+      corpo.replaceChildren();
+
+      if (imgs.length) {
+        const grande = el("img", { src: imgs[0].src, alt: imgs[0].legenda || `Tela do projeto ${p.titulo}` });
+        const legenda = el("figcaption", {}, imgs[0].legenda || "");
+        const mostrar = (k) => {
+          grande.src = imgs[k].src;
+          grande.alt = imgs[k].legenda || `Tela do projeto ${p.titulo}`;
+          legenda.textContent = imgs[k].legenda || "";
+          miniaturas.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-pressed", String(j === k)));
+        };
+        const miniaturas = el("div", { class: "painel-miniaturas" },
+          imgs.length > 1 ? imgs.map((im, k) =>
+            el("button", { type: "button", "aria-pressed": String(k === 0), "aria-label": im.legenda || `Imagem ${k + 1}` },
+              el("img", { src: im.src, alt: "", loading: "lazy" }))) : null);
+        miniaturas.addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (b) mostrar([...miniaturas.children].indexOf(b));
+        });
+        corpo.append(el("figure", { class: "painel-galeria" },
+          el("div", { class: "painel-tela" }, grande), legenda, imgs.length > 1 ? miniaturas : null));
+      }
+
+      corpo.append(el("div", { class: "painel-texto" },
+        el("div", { class: "proj-meta" },
+          p.status ? el("span", { class: "proj-status" }, p.status) : null,
+          p.ano ? el("span", { class: "proj-ano" }, p.ano) : null),
+        el("h3", { id: "painel-titulo" }, p.titulo),
+        p.descricao ? el("p", { class: "painel-desc" }, p.descricao) : null,
+        p.detalhes && p.detalhes.length ? el("ul", { class: "painel-lista" }, p.detalhes.map((d) => el("li", {}, d))) : null,
+        p.tags && p.tags.length ? el("p", { class: "painel-rotulo" }, "Tecnologias") : null,
+        chips(p.tags),
+        el("div", { class: "proj-acoes" }, linksDe(p))));
+
+      document.documentElement.classList.add("travado");
+      dlg.showModal();
+      corpo.scrollTop = 0;
+      fechar.focus();
     }
+
+    return { abrir };
   }
 
   /* ---------------- Contato ---------------- */
