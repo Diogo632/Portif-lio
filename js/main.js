@@ -84,9 +84,10 @@
   }
 
   /* ---------------- Projetos ---------------- */
-  // O projeto com "destaque: true" (ou o primeiro da lista) ganha um card grande
-  // no topo. Os outros viram cards menores em grade. Clicar em qualquer card
-  // abre um painel com descrição, imagens e tecnologias.
+  // O projeto com "destaque: true" (ou o primeiro da lista) abre a seção com
+  // a imagem grande. Os outros viram linhas de um índice, que comporta muitos
+  // projetos. Clicar em qualquer um abre o painel com descrição e telas.
+  // Com 4 ou mais projetos em 2 ou mais áreas, aparece um filtro por área.
   function imagensDe(p) {
     const lista = [];
     if (p.imagem) lista.push({ src: p.imagem, legenda: p.legenda || "" });
@@ -96,68 +97,108 @@
     return lista;
   }
 
-  function chips(tags, classe) {
+  function etiquetas(tags) {
     if (!tags || !tags.length) return null;
-    return el("ul", { class: classe || "chips", "aria-label": "Tecnologias" },
-      tags.map((t) => el("li", {}, t)));
+    return el("ul", { class: "etiquetas", "aria-label": "Tecnologias" }, tags.map((t) => el("li", {}, t)));
   }
 
   function linksDe(p) {
     const links = [];
-    if (p.demo) links.push(el("a", { class: "btn-proj btn-proj-cheio", href: p.demo, target: "_blank", rel: "noopener" }, "Ver projeto ", el("span", { "aria-hidden": "true" }, "↗")));
-    if (p.codigo) links.push(el("a", { class: "btn-proj", href: p.codigo, target: "_blank", rel: "noopener" }, "Código ", el("span", { "aria-hidden": "true" }, "↗")));
+    if (p.demo) links.push(el("a", { class: "btn btn-linha", href: p.demo, target: "_blank", rel: "noopener" }, "Ver projeto ", el("span", { "aria-hidden": "true" }, "↗")));
+    if (p.codigo) links.push(el("a", { class: "btn btn-linha", href: p.codigo, target: "_blank", rel: "noopener" }, "Código ", el("span", { "aria-hidden": "true" }, "↗")));
     return links;
   }
 
-  // Efeito de luz que segue o mouse no card (só com mouse, e só se a pessoa
-  // não pediu menos movimento).
-  const semMovimento = matchMedia("(prefers-reduced-motion: reduce)");
-  function luzQueSegue(card) {
-    card.addEventListener("pointermove", (e) => {
-      if (e.pointerType !== "mouse" || semMovimento.matches) return;
-      const r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+  // Linha pequena acima do título: número, área, status e ano.
+  function metaDe(p, num) {
+    return el("p", { class: "proj-meta" },
+      num ? el("span", { class: "proj-meta-num" }, num) : null,
+      [p.area, p.status, p.ano].filter(Boolean).map((t) => el("span", {}, t)));
+  }
+
+  // O item todo abre o painel, menos os links de fora.
+  function clicavel(item, abrir) {
+    item.addEventListener("click", (e) => { if (!e.target.closest("a")) abrir(); });
+  }
+
+  function cardDestaque(p, num, abrirPainel) {
+    const imgs = imagensDe(p);
+    const capa = imgs[0];
+    const botao = el("button", { class: "btn btn-cheio", type: "button", "aria-label": `Ver detalhes de ${p.titulo}` },
+      "Ver detalhes", el("span", { "aria-hidden": "true" }, "→"));
+
+    const li = el("li", { class: "proj-destaque", "data-area": p.area || "" },
+      capa ? el("figure", { class: "proj-capa" },
+        el("div", { class: "proj-capa-img" },
+          el("img", { src: capa.src, alt: capa.legenda || `Tela do projeto ${p.titulo}`, decoding: "async" })),
+        el("figcaption", {},
+          el("span", {}, `Fig. ${num}${capa.legenda ? " · " + capa.legenda : ""}`),
+          imgs.length > 1 ? el("span", { class: "proj-capa-qtd" }, `${imgs.length} telas`) : null)) : null,
+      el("div", { class: "proj-destaque-info" },
+        el("div", { class: "proj-destaque-texto" },
+          metaDe(p, num),
+          el("h3", {}, p.titulo),
+          p.descricao ? el("p", { class: "proj-desc" }, p.descricao) : null),
+        el("div", { class: "proj-destaque-lado" },
+          etiquetas(p.tags),
+          el("div", { class: "acoes" }, botao, linksDe(p)))));
+
+    clicavel(li, () => abrirPainel(p, botao));
+    return li;
+  }
+
+  function linhaProjeto(p, num, abrirPainel) {
+    const capa = imagensDe(p)[0];
+    const botao = el("button", { type: "button" }, p.titulo);
+    const iniciais = p.titulo.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+
+    const li = el("li", { class: "proj-linha", "data-area": p.area || "" },
+      el("span", { class: "proj-num", "aria-hidden": "true" }, num),
+      el("div", { class: "proj-mini" },
+        capa ? el("img", { src: capa.src, alt: "", loading: "lazy", decoding: "async" }) : el("span", { "aria-hidden": "true" }, iniciais)),
+      el("div", { class: "proj-linha-texto" },
+        metaDe(p),
+        el("h3", {}, botao),
+        p.descricao ? el("p", { class: "proj-desc" }, p.descricao) : null,
+        p.tags && p.tags.length ? el("p", { class: "ferramentas" }, p.tags.join(" · ")) : null),
+      el("span", { class: "proj-seta", "aria-hidden": "true" }, "→"));
+
+    clicavel(li, () => abrirPainel(p, botao));
+    return li;
+  }
+
+  function montarFiltro(lista) {
+    const areas = [...new Set(PROJ.map((p) => p.area).filter(Boolean))];
+    if (PROJ.length < 4 || areas.length < 2) return;
+
+    const barra = $("[data-filtro]");
+    const total = (a) => PROJ.filter((p) => !a || p.area === a).length;
+    const botoes = ["", ...areas].map((a) =>
+      el("button", { type: "button", "data-area": a, "aria-pressed": String(!a) }, a || "Todos", el("span", {}, total(a))));
+    barra.append(...botoes);
+    barra.hidden = false;
+
+    barra.addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      const a = b.dataset.area;
+      botoes.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      for (const li of lista.children) li.hidden = Boolean(a) && li.dataset.area !== a;
     });
   }
 
   function montarProjetos() {
-    const alvo = $("[data-projetos]");
+    const lista = $("[data-projetos]");
     if (!PROJ.length) return esconderSecao("projetos");
 
-    const iDestaque = Math.max(0, PROJ.findIndex((p) => p.destaque));
     const painel = montarPainel();
-
-    PROJ.forEach((p, i) => {
-      const grande = i === iDestaque;
-      const imgs = imagensDe(p);
-      const capa = imgs[0];
-
-      const abrir = el("button", { class: "proj-abrir", type: "button", "aria-label": `Ver detalhes de ${p.titulo}` },
-        "Ver detalhes ", el("span", { "aria-hidden": "true" }, "→"));
-
-      const card = el("li", { class: grande ? "projeto projeto-destaque" : "projeto" },
-        capa ? el("div", { class: "proj-midia" },
-          el("img", { src: capa.src, alt: "", loading: grande ? "eager" : "lazy", decoding: "async" }),
-          imgs.length > 1 ? el("span", { class: "proj-qtd" }, `${imgs.length} telas`) : null) : null,
-        el("div", { class: "proj-info" },
-          el("div", { class: "proj-meta" },
-            grande ? el("span", { class: "proj-selo" }, "Em destaque") : null,
-            p.status ? el("span", { class: "proj-status" }, p.status) : null,
-            p.ano ? el("span", { class: "proj-ano" }, p.ano) : null),
-          el("h3", {}, p.titulo),
-          p.descricao ? el("p", { class: "proj-desc" }, p.descricao) : null,
-          chips(p.tags),
-          el("div", { class: "proj-acoes" }, abrir, linksDe(p))));
-
-      // O card todo abre o painel, menos os links de fora.
-      card.addEventListener("click", (e) => {
-        if (e.target.closest("a")) return;
-        painel.abrir(p, abrir);
-      });
-      luzQueSegue(card);
-      alvo.append(card);
+    const i = Math.max(0, PROJ.findIndex((p) => p.destaque));
+    const ordem = [PROJ[i], ...PROJ.filter((_, k) => k !== i)];
+    ordem.forEach((p, k) => {
+      const num = String(k + 1).padStart(2, "0");
+      lista.append(k === 0 ? cardDestaque(p, num, painel.abrir) : linhaProjeto(p, num, painel.abrir));
     });
+    montarFiltro(lista);
   }
 
   function montarPainel() {
@@ -204,15 +245,13 @@
       }
 
       corpo.append(el("div", { class: "painel-texto" },
-        el("div", { class: "proj-meta" },
-          p.status ? el("span", { class: "proj-status" }, p.status) : null,
-          p.ano ? el("span", { class: "proj-ano" }, p.ano) : null),
+        metaDe(p),
         el("h3", { id: "painel-titulo" }, p.titulo),
         p.descricao ? el("p", { class: "painel-desc" }, p.descricao) : null,
         p.detalhes && p.detalhes.length ? el("ul", { class: "painel-lista" }, p.detalhes.map((d) => el("li", {}, d))) : null,
         p.tags && p.tags.length ? el("p", { class: "painel-rotulo" }, "Tecnologias") : null,
-        chips(p.tags),
-        el("div", { class: "proj-acoes" }, linksDe(p))));
+        etiquetas(p.tags),
+        linksDe(p).length ? el("div", { class: "acoes" }, linksDe(p)) : null));
 
       document.documentElement.classList.add("travado");
       dlg.showModal();

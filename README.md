@@ -24,14 +24,15 @@ Quase tudo se faz no arquivo **`js/dados.js`**. Campos vazios (`""`) não aparec
   - `sobre`: os princípios da seção "Como eu trabalho" (título + texto).
   - `atualmente`: o cargo atual, que aparece na ficha da seção "Como eu trabalho".
   - `formacao` e `links`: formação, LinkedIn, GitHub, e-mail e currículo.
-- **`PROJETOS`**: os projetos. Para adicionar um, copie um bloco `{ ... }`, cole na lista e preencha:
+- **`PROJETOS`**: os projetos. O que tiver `destaque: true` aparece grande no topo da seção; os outros entram numa lista, na ordem do arquivo. Para adicionar um, copie um bloco `{ ... }`, cole na lista e preencha:
 
 ```js
 {
   titulo: "Meu Projeto",
+  area: "Dados",                             // usada no filtro (aparece com 4+ projetos)
   descricao: "O que o projeto faz e qual foi o meu papel.",
   tags: ["n8n", "Python", "Power BI"],
-  imagem: "assets/projetos/meu-projeto.png", // opcional
+  imagem: "assets/projetos/meu-projeto.webp", // opcional
   codigo: "https://github.com/Diogo632/meu-projeto", // só se o repositório for público
   demo: "",                                  // opcional
   ano: "2026",                               // opcional

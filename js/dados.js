@@ -69,7 +69,10 @@ const PERFIL = {
    - imagem:    imagem principal, ex.: "assets/projetos/arion.webp" (opcional)
    - legenda:   legenda da imagem principal (opcional)
    - galeria:   mais imagens para o painel: [{ src: "...", legenda: "..." }] (opcional)
-   - destaque:  true para o projeto que aparece grande no topo (só um)
+   - destaque:  true para o projeto que aparece grande no topo (só um);
+                os outros aparecem em lista, na ordem em que estão aqui
+   - area:      ex.: "IA", "Dados", "Automação". Com 4 ou mais projetos em
+                2 ou mais áreas, aparece um filtro por área (opcional)
    - status:    ex.: "Em produção", "Em desenvolvimento" (opcional)
    - codigo:    link do repositório (só se for público)
    - demo:      link do projeto publicado (opcional)
@@ -77,8 +80,9 @@ const PERFIL = {
    -------------------------------------------------------------------------- */
 const PROJETOS = [
   {
-    titulo: "a.rion",
+    titulo: "ARION",
     destaque: true,
+    area: "IA",
     status: "Projeto pessoal",
     descricao:
       "Assistente pessoal de IA em português que roda no próprio computador, com as camadas gratuitas do Gemini e do Groq. Tem memória em notas do Obsidian, voz e um app Android.",
