@@ -84,10 +84,10 @@
   }
 
   /* ---------------- Projetos ---------------- */
-  // O projeto com "destaque: true" (ou o primeiro da lista) abre a seção com
-  // a imagem grande. Os outros viram linhas de um índice, que comporta muitos
-  // projetos. Clicar em qualquer um abre o painel com descrição e telas.
-  // Com 4 ou mais projetos em 2 ou mais áreas, aparece um filtro por área.
+  // Cada projeto vira um card compacto numa grade (3 por linha no computador).
+  // O que tiver "destaque: true" vem primeiro. Clicar abre o painel com
+  // descrição, telas e links. Com 4 ou mais projetos em 2 ou mais áreas,
+  // aparece um filtro por área.
   function imagensDe(p) {
     const lista = [];
     if (p.imagem) lista.push({ src: p.imagem, legenda: p.legenda || "" });
@@ -121,47 +121,23 @@
     item.addEventListener("click", (e) => { if (!e.target.closest("a")) abrir(); });
   }
 
-  function cardDestaque(p, num, abrirPainel) {
-    const imgs = imagensDe(p);
-    const capa = imgs[0];
-    const botao = el("button", { class: "btn btn-cheio", type: "button", "aria-label": `Ver detalhes de ${p.titulo}` },
-      "Ver detalhes", el("span", { "aria-hidden": "true" }, "→"));
-
-    const li = el("li", { class: "proj-destaque", "data-area": p.area || "" },
-      capa ? el("figure", { class: "proj-capa" },
-        el("div", { class: "proj-capa-img" },
-          el("img", { src: capa.src, alt: capa.legenda || `Tela do projeto ${p.titulo}`, decoding: "async" })),
-        el("figcaption", {},
-          el("span", {}, `Fig. ${num}${capa.legenda ? " · " + capa.legenda : ""}`),
-          imgs.length > 1 ? el("span", { class: "proj-capa-qtd" }, `${imgs.length} telas`) : null)) : null,
-      el("div", { class: "proj-destaque-info" },
-        el("div", { class: "proj-destaque-texto" },
-          metaDe(p, num),
-          el("h3", {}, p.titulo),
-          p.descricao ? el("p", { class: "proj-desc" }, p.descricao) : null),
-        el("div", { class: "proj-destaque-lado" },
-          etiquetas(p.tags),
-          el("div", { class: "acoes" }, botao, linksDe(p)))));
-
-    clicavel(li, () => abrirPainel(p, botao));
-    return li;
-  }
-
-  function linhaProjeto(p, num, abrirPainel) {
+  // Card compacto: miniatura, número/área, título, descrição curta e até
+  // 3 ferramentas. Os detalhes, as telas e os links ficam no painel.
+  function cardProjeto(p, num, abrirPainel) {
     const capa = imagensDe(p)[0];
     const botao = el("button", { type: "button" }, p.titulo);
     const iniciais = p.titulo.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+    const tags = p.tags || [];
+    const ferramentas = tags.slice(0, 3).join(" · ") + (tags.length > 3 ? ` · +${tags.length - 3}` : "");
 
-    const li = el("li", { class: "proj-linha", "data-area": p.area || "" },
-      el("span", { class: "proj-num", "aria-hidden": "true" }, num),
+    const li = el("li", { class: "proj-card", "data-area": p.area || "" },
       el("div", { class: "proj-mini" },
         capa ? el("img", { src: capa.src, alt: "", loading: "lazy", decoding: "async" }) : el("span", { "aria-hidden": "true" }, iniciais)),
-      el("div", { class: "proj-linha-texto" },
-        metaDe(p),
+      el("div", { class: "proj-card-texto" },
+        metaDe(p, num),
         el("h3", {}, botao),
         p.descricao ? el("p", { class: "proj-desc" }, p.descricao) : null,
-        p.tags && p.tags.length ? el("p", { class: "ferramentas" }, p.tags.join(" · ")) : null),
-      el("span", { class: "proj-seta", "aria-hidden": "true" }, "→"));
+        ferramentas ? el("p", { class: "ferramentas", title: tags.join(" · ") }, ferramentas) : null));
 
     clicavel(li, () => abrirPainel(p, botao));
     return li;
@@ -196,7 +172,7 @@
     const ordem = [PROJ[i], ...PROJ.filter((_, k) => k !== i)];
     ordem.forEach((p, k) => {
       const num = String(k + 1).padStart(2, "0");
-      lista.append(k === 0 ? cardDestaque(p, num, painel.abrir) : linhaProjeto(p, num, painel.abrir));
+      lista.append(cardProjeto(p, num, painel.abrir));
     });
     montarFiltro(lista);
   }

@@ -24,7 +24,7 @@ Quase tudo se faz no arquivo **`js/dados.js`**. Campos vazios (`""`) não aparec
   - `sobre`: os princípios da seção "Como eu trabalho" (título + texto).
   - `atualmente`: o cargo atual, que aparece na ficha da seção "Como eu trabalho".
   - `formacao` e `links`: formação, LinkedIn, GitHub, e-mail e currículo.
-- **`PROJETOS`**: os projetos. O que tiver `destaque: true` aparece grande no topo da seção; os outros entram numa lista, na ordem do arquivo. Para adicionar um, copie um bloco `{ ... }`, cole na lista e preencha:
+- **`PROJETOS`**: os projetos. Cada um vira um card compacto (3 por linha no computador); o que tiver `destaque: true` aparece primeiro e os outros seguem a ordem do arquivo. Para adicionar um, copie um bloco `{ ... }`, cole na lista e preencha:
 
 ```js
 {

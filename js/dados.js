@@ -66,11 +66,11 @@ const PERFIL = {
    - descricao: o que ele faz e qual foi o seu papel (aparece no card)
    - detalhes:  lista de pontos que aparecem no painel aberto (opcional)
    - tags:      ferramentas usadas
-   - imagem:    imagem principal, ex.: "assets/projetos/arion.webp" (opcional)
+   - imagem:    imagem principal, vira a miniatura do card (opcional)
    - legenda:   legenda da imagem principal (opcional)
    - galeria:   mais imagens para o painel: [{ src: "...", legenda: "..." }] (opcional)
-   - destaque:  true para o projeto que aparece grande no topo (só um);
-                os outros aparecem em lista, na ordem em que estão aqui
+   - destaque:  true para o projeto aparecer primeiro; os outros seguem
+                a ordem em que estão aqui
    - area:      ex.: "IA", "Dados", "Automação". Com 4 ou mais projetos em
                 2 ou mais áreas, aparece um filtro por área (opcional)
    - status:    ex.: "Em produção", "Em desenvolvimento" (opcional)
